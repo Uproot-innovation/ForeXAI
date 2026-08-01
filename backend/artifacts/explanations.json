@@ -1,0 +1,4443 @@
+{
+  "generated_at": "2026-07-30T14:02:40.241117+00:00",
+  "mean_agreement": 0.5311750000000001,
+  "config": {
+    "shap_background": 60,
+    "shap_nsamples": 400,
+    "lime_num_samples": 2000,
+    "top_k_agreement": 5
+  },
+  "global_feature_importance": [
+    {
+      "feature": "after_hours_logon_count",
+      "label": "After-hours logons",
+      "mean_abs_shap": 0.22443247060079752,
+      "mean_shap": 0.2168202253754509
+    },
+    {
+      "feature": "sensitive_file_count",
+      "label": "Sensitive file types",
+      "mean_abs_shap": 0.1973787203954094,
+      "mean_shap": 0.16783460943185094
+    },
+    {
+      "feature": "suspicious_site_visits",
+      "label": "Suspicious site visits",
+      "mean_abs_shap": 0.17177058327093683,
+      "mean_shap": 0.16253710124633194
+    },
+    {
+      "feature": "email_attachment_mb",
+      "label": "Attachment volume (MB)",
+      "mean_abs_shap": 0.148041238165417,
+      "mean_shap": 0.13429400028733016
+    },
+    {
+      "feature": "after_hours_device_count",
+      "label": "After-hours USB connects",
+      "mean_abs_shap": 0.0576327204093754,
+      "mean_shap": 0.050249271298594
+    },
+    {
+      "feature": "email_sent_count",
+      "label": "Emails sent",
+      "mean_abs_shap": 0.055649864166098593,
+      "mean_shap": 0.04454290294201323
+    },
+    {
+      "feature": "file_event_count",
+      "label": "File operations",
+      "mean_abs_shap": 0.055080183222800436,
+      "mean_shap": 0.002770604954584667
+    },
+    {
+      "feature": "device_connect_count",
+      "label": "USB connects",
+      "mean_abs_shap": 0.04944106747664036,
+      "mean_shap": 0.03700866475793821
+    },
+    {
+      "feature": "logon_count",
+      "label": "Logon events",
+      "mean_abs_shap": 0.03846906092826815,
+      "mean_shap": 0.0359887844294791
+    },
+    {
+      "feature": "distinct_pcs_used",
+      "label": "Distinct hosts used",
+      "mean_abs_shap": 0.03522250392016452,
+      "mean_shap": 0.029888896264013424
+    },
+    {
+      "feature": "external_email_count",
+      "label": "External recipients",
+      "mean_abs_shap": 0.027113528286423546,
+      "mean_shap": 0.01627541191759714
+    },
+    {
+      "feature": "file_to_removable_count",
+      "label": "Copies to removable media",
+      "mean_abs_shap": 0.02289021653276241,
+      "mean_shap": 0.018796921195429053
+    },
+    {
+      "feature": "weekend_logon_count",
+      "label": "Weekend logons",
+      "mean_abs_shap": 0.0155335720963111,
+      "mean_shap": 0.010064173732853881
+    },
+    {
+      "feature": "http_request_count",
+      "label": "HTTP requests",
+      "mean_abs_shap": 0.013278014655860756,
+      "mean_shap": 0.0024291158784146985
+    }
+  ],
+  "explanations": [
+    {
+      "prediction": 1.0,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 1.0,
+        "sum_check": 1.0,
+        "values": {
+          "logon_count": 0.008581302454100668,
+          "after_hours_logon_count": 0.04650493082074459,
+          "weekend_logon_count": 0.012111465599401612,
+          "distinct_pcs_used": 0.0,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.004837273930188402,
+          "file_event_count": 0.010859709942217011,
+          "file_to_removable_count": 0.0,
+          "sensitive_file_count": 0.1303748092503812,
+          "http_request_count": 0.006336061966190475,
+          "suspicious_site_visits": 0.0804367264195557,
+          "email_sent_count": 0.0,
+          "external_email_count": 0.050921335338037624,
+          "email_attachment_mb": 0.6368830206211071
+        }
+      },
+      "lime": {
+        "intercept": 0.14565507090208302,
+        "local_r2": 0.4078624889228467,
+        "local_prediction": 0.6540259973224753,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.02549224285157441,
+          "after_hours_logon_count": 0.0551166132852447,
+          "weekend_logon_count": 0.030819010391092645,
+          "distinct_pcs_used": -0.130175989707615,
+          "device_connect_count": -0.015224949760065868,
+          "after_hours_device_count": -0.04382567182789603,
+          "file_event_count": -0.0053163048155776575,
+          "file_to_removable_count": -0.025356075884327273,
+          "sensitive_file_count": 0.3151204450610098,
+          "http_request_count": 0.018356990832230694,
+          "suspicious_site_visits": 0.2624383912652533,
+          "email_sent_count": -0.05497948798003547,
+          "external_email_count": 0.03738482835102025,
+          "email_attachment_mb": 0.03852088435848394
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.3151204450610098
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.2624383912652533
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.130175989707615
+          },
+          {
+            "condition": "0.00 < after_hours_logon_count <= 1.00",
+            "readable": "0.00 < After-hours logons <= 1.00",
+            "weight": 0.0551166132852447
+          },
+          {
+            "condition": "email_sent_count > 4.00",
+            "readable": "Emails sent > 4.00",
+            "weight": -0.05497948798003547
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.04382567182789603
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.03852088435848394
+          },
+          {
+            "condition": "external_email_count > 1.00",
+            "readable": "External recipients > 1.00",
+            "weight": 0.03738482835102025
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.030819010391092645
+          },
+          {
+            "condition": "1.00 < logon_count <= 2.00",
+            "readable": "1.00 < Logon events <= 2.00",
+            "weight": 0.02549224285157441
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.025356075884327273
+          },
+          {
+            "condition": "43.00 < http_request_count <= 58.00",
+            "readable": "43.00 < HTTP requests <= 58.00",
+            "weight": 0.018356990832230694
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.015224949760065868
+          },
+          {
+            "condition": "3.00 < file_event_count <= 6.00",
+            "readable": "3.00 < File operations <= 6.00",
+            "weight": -0.0053163048155776575
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5002,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.7143,
+        "rank_correlation": 0.3582,
+        "shared_features": [
+          "after_hours_logon_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "email_attachment_mb",
+          "external_email_count"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "email_sent_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 41.755879402160645,
+          "shap_value": 0.6368830206211071,
+          "lime_weight": 0.03852088435848394,
+          "shap_rank": 0,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.675403904979591
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 5.0,
+          "shap_value": 0.1303748092503812,
+          "lime_weight": 0.3151204450610098,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.445495254311391
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 1.0,
+          "shap_value": 0.0804367264195557,
+          "lime_weight": 0.2624383912652533,
+          "shap_rank": 2,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.342875117684809
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.130175989707615,
+          "shap_rank": 10,
+          "lime_rank": 2,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.130175989707615
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 1.0,
+          "shap_value": 0.04650493082074459,
+          "lime_weight": 0.0551166132852447,
+          "shap_rank": 4,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.10162154410598928
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 5.0,
+          "shap_value": 0.050921335338037624,
+          "lime_weight": 0.03738482835102025,
+          "shap_rank": 3,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.08830616368905787
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 13.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.05497948798003547,
+          "shap_rank": 13,
+          "lime_rank": 4,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.05497948798003547
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.004837273930188402,
+          "lime_weight": -0.04382567182789603,
+          "shap_rank": 9,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.048662945758084435
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.012111465599401612,
+          "lime_weight": 0.030819010391092645,
+          "shap_rank": 5,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04293047599049426
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 2.0,
+          "shap_value": 0.008581302454100668,
+          "lime_weight": 0.02549224285157441,
+          "shap_rank": 7,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03407354530567508
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.025356075884327273,
+          "shap_rank": 12,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.025356075884327273
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 55.0,
+          "shap_value": 0.006336061966190475,
+          "lime_weight": 0.018356990832230694,
+          "shap_rank": 8,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.02469305279842117
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 6.0,
+          "shap_value": 0.010859709942217011,
+          "lime_weight": -0.0053163048155776575,
+          "shap_rank": 6,
+          "lime_rank": 13,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.01617601475779467
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.015224949760065868,
+          "shap_rank": 11,
+          "lime_rank": 12,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.015224949760065868
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Attachment volume (MB) (41.76), Sensitive file types (5), Suspicious site visits (1) and After-hours logons (1). SHAP and LIME independently agree on Sensitive file types, Suspicious site visits, After-hours logons (moderate agreement, score 0.50).",
+      "rank": 1,
+      "instance_id": "UD-014128",
+      "row_index": 14128,
+      "user": "ACM1137",
+      "day": "2010-03-16",
+      "ground_truth": 1,
+      "scenario": "ip-theft-email",
+      "observed": {
+        "logon_count": 2.0,
+        "after_hours_logon_count": 1.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 6.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 5.0,
+        "http_request_count": 55.0,
+        "suspicious_site_visits": 1.0,
+        "email_sent_count": 13.0,
+        "external_email_count": 5.0,
+        "email_attachment_mb": 41.755879402160645
+      }
+    },
+    {
+      "prediction": 0.9999986886978149,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9999986886978149,
+        "sum_check": 0.999999,
+        "values": {
+          "logon_count": 0.0,
+          "after_hours_logon_count": 0.05389100700869395,
+          "weekend_logon_count": -0.023781789224637664,
+          "distinct_pcs_used": 0.0,
+          "device_connect_count": -0.04809310096731051,
+          "after_hours_device_count": 0.19903672404702238,
+          "file_event_count": -0.09109989602242147,
+          "file_to_removable_count": 0.17567773403782727,
+          "sensitive_file_count": 0.3007281424429698,
+          "http_request_count": -0.0273471593242699,
+          "suspicious_site_visits": 0.4202801777939586,
+          "email_sent_count": 0.0,
+          "external_email_count": 0.028553485247906882,
+          "email_attachment_mb": 0.0
+        }
+      },
+      "lime": {
+        "intercept": 0.04143880171493636,
+        "local_r2": 0.45140018898801215,
+        "local_prediction": 0.6649253539218716,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.005456989478217328,
+          "after_hours_logon_count": 0.06701747758286757,
+          "weekend_logon_count": 0.05251900746628201,
+          "distinct_pcs_used": -0.0917146447008086,
+          "device_connect_count": -0.0034257713038258033,
+          "after_hours_device_count": 0.049256838879902905,
+          "file_event_count": -0.09128745777042745,
+          "file_to_removable_count": 0.034813947597697945,
+          "sensitive_file_count": 0.3472342950967912,
+          "http_request_count": 0.007430238151575969,
+          "suspicious_site_visits": 0.26827434860828775,
+          "email_sent_count": -0.0037980749114999834,
+          "external_email_count": -0.021406458926645663,
+          "email_attachment_mb": 0.003115816958519772
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.3472342950967912
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.26827434860828775
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.0917146447008086
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.09128745777042745
+          },
+          {
+            "condition": "0.00 < after_hours_logon_count <= 1.00",
+            "readable": "0.00 < After-hours logons <= 1.00",
+            "weight": 0.06701747758286757
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.05251900746628201
+          },
+          {
+            "condition": "after_hours_device_count > 0.00",
+            "readable": "After-hours USB connects > 0.00",
+            "weight": 0.049256838879902905
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.034813947597697945
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.021406458926645663
+          },
+          {
+            "condition": "http_request_count <= 30.00",
+            "readable": "HTTP requests <= 30.00",
+            "weight": 0.007430238151575969
+          },
+          {
+            "condition": "1.00 < logon_count <= 2.00",
+            "readable": "1.00 < Logon events <= 2.00",
+            "weight": 0.005456989478217328
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": -0.0037980749114999834
+          },
+          {
+            "condition": "device_connect_count > 0.00",
+            "readable": "USB connects > 0.00",
+            "weight": -0.0034257713038258033
+          },
+          {
+            "condition": "0.00 < email_attachment_mb <= 0.27",
+            "readable": "0.00 < Attachment volume (MB) <= 0.27",
+            "weight": 0.003115816958519772
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5958,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.622,
+        "shared_features": [
+          "file_event_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "after_hours_device_count",
+          "file_to_removable_count"
+        ],
+        "lime_only": [
+          "after_hours_logon_count",
+          "distinct_pcs_used"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 4.0,
+          "shap_value": 0.4202801777939586,
+          "lime_weight": 0.26827434860828775,
+          "shap_rank": 0,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.6885545264022463
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 14.0,
+          "shap_value": 0.3007281424429698,
+          "lime_weight": 0.3472342950967912,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.647962437539761
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 3.0,
+          "shap_value": 0.19903672404702238,
+          "lime_weight": 0.049256838879902905,
+          "shap_rank": 2,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.24829356292692528
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 9.0,
+          "shap_value": 0.17567773403782727,
+          "lime_weight": 0.034813947597697945,
+          "shap_rank": 3,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.21049168163552523
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 18.0,
+          "shap_value": -0.09109989602242147,
+          "lime_weight": -0.09128745777042745,
+          "shap_rank": 4,
+          "lime_rank": 3,
+          "direction": "lowers risk",
+          "corroborated": true,
+          "combined_magnitude": 0.18238735379284893
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 1.0,
+          "shap_value": 0.05389100700869395,
+          "lime_weight": 0.06701747758286757,
+          "shap_rank": 5,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.12090848459156152
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.0917146447008086,
+          "shap_rank": 11,
+          "lime_rank": 2,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0917146447008086
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": -0.023781789224637664,
+          "lime_weight": 0.05251900746628201,
+          "shap_rank": 9,
+          "lime_rank": 5,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07630079669091967
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 4.0,
+          "shap_value": -0.04809310096731051,
+          "lime_weight": -0.0034257713038258033,
+          "shap_rank": 6,
+          "lime_rank": 12,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.051518872271136315
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.028553485247906882,
+          "lime_weight": -0.021406458926645663,
+          "shap_rank": 7,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.049959944174552545
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 27.0,
+          "shap_value": -0.0273471593242699,
+          "lime_weight": 0.007430238151575969,
+          "shap_rank": 8,
+          "lime_rank": 9,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.034777397475845864
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 2.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.005456989478217328,
+          "shap_rank": 10,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.005456989478217328
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 2.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.0037980749114999834,
+          "shap_rank": 12,
+          "lime_rank": 11,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0037980749114999834
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.21006298065185547,
+          "shap_value": 0.0,
+          "lime_weight": 0.003115816958519772,
+          "shap_rank": 13,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.003115816958519772
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Suspicious site visits (4), Sensitive file types (14), After-hours USB connects (3) and Copies to removable media (9). SHAP and LIME independently agree on Suspicious site visits, Sensitive file types, File operations (moderate agreement, score 0.60). Counter-indicators reducing the score: File operations, Weekend logons.",
+      "rank": 2,
+      "instance_id": "UD-011112",
+      "row_index": 11112,
+      "user": "ACM1136",
+      "day": "2010-03-01",
+      "ground_truth": 1,
+      "scenario": "disgruntled",
+      "observed": {
+        "logon_count": 2.0,
+        "after_hours_logon_count": 1.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 4.0,
+        "after_hours_device_count": 3.0,
+        "file_event_count": 18.0,
+        "file_to_removable_count": 9.0,
+        "sensitive_file_count": 14.0,
+        "http_request_count": 27.0,
+        "suspicious_site_visits": 4.0,
+        "email_sent_count": 2.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 0.21006298065185547
+      }
+    },
+    {
+      "prediction": 0.9999209642410278,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9999209642410278,
+        "sum_check": 0.999921,
+        "values": {
+          "logon_count": 0.03190543986905814,
+          "after_hours_logon_count": 0.09635603160786922,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.061443066841435086,
+          "device_connect_count": 0.010096811071625196,
+          "after_hours_device_count": 0.0,
+          "file_event_count": 0.05223333031275027,
+          "file_to_removable_count": 0.0,
+          "sensitive_file_count": -0.003195019076624006,
+          "http_request_count": -0.0056040830123167545,
+          "suspicious_site_visits": 0.0,
+          "email_sent_count": -0.03717816166018521,
+          "external_email_count": -0.014741950664428197,
+          "email_attachment_mb": 0.7964521352937683
+        }
+      },
+      "lime": {
+        "intercept": 0.36046977490603205,
+        "local_r2": 0.13100164051639251,
+        "local_prediction": 0.23293307460537527,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.02071637757246476,
+          "after_hours_logon_count": 0.13767610229666072,
+          "weekend_logon_count": 0.01354846707340976,
+          "distinct_pcs_used": 0.050733396153612755,
+          "device_connect_count": -0.00628619045501911,
+          "after_hours_device_count": -0.02495964107059765,
+          "file_event_count": 0.06822078858883518,
+          "file_to_removable_count": -0.017091943260202403,
+          "sensitive_file_count": -0.08888176074560974,
+          "http_request_count": -0.009607805246554328,
+          "suspicious_site_visits": -0.2550001589350583,
+          "email_sent_count": -0.021967938990925234,
+          "external_email_count": -0.02605445886699987,
+          "email_attachment_mb": 0.031418065585326664
+        },
+        "conditions": [
+          {
+            "condition": "suspicious_site_visits <= 0.00",
+            "readable": "Suspicious site visits <= 0.00",
+            "weight": -0.2550001589350583
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.13767610229666072
+          },
+          {
+            "condition": "1.00 < sensitive_file_count <= 2.00",
+            "readable": "1.00 < Sensitive file types <= 2.00",
+            "weight": -0.08888176074560974
+          },
+          {
+            "condition": "file_event_count <= 2.00",
+            "readable": "File operations <= 2.00",
+            "weight": 0.06822078858883518
+          },
+          {
+            "condition": "distinct_pcs_used > 1.00",
+            "readable": "Distinct hosts used > 1.00",
+            "weight": 0.050733396153612755
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.031418065585326664
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.02605445886699987
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.02495964107059765
+          },
+          {
+            "condition": "email_sent_count > 4.00",
+            "readable": "Emails sent > 4.00",
+            "weight": -0.021967938990925234
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": 0.02071637757246476
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.017091943260202403
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.01354846707340976
+          },
+          {
+            "condition": "43.00 < http_request_count <= 58.00",
+            "readable": "43.00 < HTTP requests <= 58.00",
+            "weight": -0.009607805246554328
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.00628619045501911
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5167,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.2264,
+        "shared_features": [
+          "after_hours_logon_count",
+          "distinct_pcs_used",
+          "file_event_count"
+        ],
+        "shap_only": [
+          "email_attachment_mb",
+          "email_sent_count"
+        ],
+        "lime_only": [
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 17.489351272583008,
+          "shap_value": 0.7964521352937683,
+          "lime_weight": 0.031418065585326664,
+          "shap_rank": 0,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.827870200879095
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.2550001589350583,
+          "shap_rank": 13,
+          "lime_rank": 0,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.2550001589350583
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 2.0,
+          "shap_value": 0.09635603160786922,
+          "lime_weight": 0.13767610229666072,
+          "shap_rank": 1,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.23403213390452993
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 2.0,
+          "shap_value": 0.05223333031275027,
+          "lime_weight": 0.06822078858883518,
+          "shap_rank": 3,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.12045411890158544
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 2.0,
+          "shap_value": 0.061443066841435086,
+          "lime_weight": 0.050733396153612755,
+          "shap_rank": 2,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.11217646299504784
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 2.0,
+          "shap_value": -0.003195019076624006,
+          "lime_weight": -0.08888176074560974,
+          "shap_rank": 9,
+          "lime_rank": 2,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.09207677982223375
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 8.0,
+          "shap_value": -0.03717816166018521,
+          "lime_weight": -0.021967938990925234,
+          "shap_rank": 4,
+          "lime_rank": 8,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05914610065111045
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 4.0,
+          "shap_value": 0.03190543986905814,
+          "lime_weight": 0.02071637757246476,
+          "shap_rank": 5,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.0526218174415229
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": -0.014741950664428197,
+          "lime_weight": -0.02605445886699987,
+          "shap_rank": 6,
+          "lime_rank": 6,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04079640953142807
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.02495964107059765,
+          "shap_rank": 11,
+          "lime_rank": 7,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.02495964107059765
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.017091943260202403,
+          "shap_rank": 12,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.017091943260202403
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.010096811071625196,
+          "lime_weight": -0.00628619045501911,
+          "shap_rank": 7,
+          "lime_rank": 13,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.016383001526644306
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 49.0,
+          "shap_value": -0.0056040830123167545,
+          "lime_weight": -0.009607805246554328,
+          "shap_rank": 8,
+          "lime_rank": 12,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.015211888258871082
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.01354846707340976,
+          "shap_rank": 10,
+          "lime_rank": 11,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.01354846707340976
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Attachment volume (MB) (17.49), After-hours logons (2), File operations (2) and Distinct hosts used (2). SHAP and LIME independently agree on After-hours logons, File operations, Distinct hosts used (moderate agreement, score 0.52). Counter-indicators reducing the score: Sensitive file types, Emails sent.",
+      "rank": 3,
+      "instance_id": "UD-019743",
+      "row_index": 19743,
+      "user": "ACM1014",
+      "day": "2010-04-14",
+      "ground_truth": 1,
+      "scenario": "ip-theft-email",
+      "observed": {
+        "logon_count": 4.0,
+        "after_hours_logon_count": 2.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 2.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 2.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 2.0,
+        "http_request_count": 49.0,
+        "suspicious_site_visits": 0.0,
+        "email_sent_count": 8.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 17.489351272583008
+      }
+    },
+    {
+      "prediction": 0.9998959302902222,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9998959302902222,
+        "sum_check": 0.999896,
+        "values": {
+          "logon_count": 0.051979954741280726,
+          "after_hours_logon_count": 0.09267854604149818,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.019953283892898573,
+          "device_connect_count": 0.01658862714825915,
+          "after_hours_device_count": 0.0,
+          "file_event_count": 0.0,
+          "file_to_removable_count": 0.051272749689552415,
+          "sensitive_file_count": 0.2637434475677499,
+          "http_request_count": 0.02011500764448898,
+          "suspicious_site_visits": 0.26402794472920615,
+          "email_sent_count": 0.0,
+          "external_email_count": 0.061348334370398314,
+          "email_attachment_mb": 0.1460346708068142
+        }
+      },
+      "lime": {
+        "intercept": 0.12716536588573787,
+        "local_r2": 0.4140217213661751,
+        "local_prediction": 0.6341583490975756,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.0027855132220738097,
+          "after_hours_logon_count": 0.04812374419473988,
+          "weekend_logon_count": 0.0013028884886508477,
+          "distinct_pcs_used": -0.11677132079203187,
+          "device_connect_count": 0.03997326380041601,
+          "after_hours_device_count": -0.051641234374107906,
+          "file_event_count": -0.08401803587036054,
+          "file_to_removable_count": 0.05799467894189265,
+          "sensitive_file_count": 0.3051819025612665,
+          "http_request_count": 0.00473556244681649,
+          "suspicious_site_visits": 0.21153241155082184,
+          "email_sent_count": -0.011871331648954934,
+          "external_email_count": 0.05123344636340805,
+          "email_attachment_mb": 0.04843149432720691
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.3051819025612665
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.21153241155082184
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.11677132079203187
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.08401803587036054
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.05799467894189265
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.051641234374107906
+          },
+          {
+            "condition": "external_email_count > 1.00",
+            "readable": "External recipients > 1.00",
+            "weight": 0.05123344636340805
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.04843149432720691
+          },
+          {
+            "condition": "0.00 < after_hours_logon_count <= 1.00",
+            "readable": "0.00 < After-hours logons <= 1.00",
+            "weight": 0.04812374419473988
+          },
+          {
+            "condition": "device_connect_count > 0.00",
+            "readable": "USB connects > 0.00",
+            "weight": 0.03997326380041601
+          },
+          {
+            "condition": "3.00 < email_sent_count <= 4.00",
+            "readable": "3.00 < Emails sent <= 4.00",
+            "weight": -0.011871331648954934
+          },
+          {
+            "condition": "43.00 < http_request_count <= 58.00",
+            "readable": "43.00 < HTTP requests <= 58.00",
+            "weight": 0.00473556244681649
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": 0.0027855132220738097
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.0013028884886508477
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.4199,
+        "verdict": "weak",
+        "interpretation": "Explainers disagree \u2014 corroborate with raw log evidence before acting.",
+        "top_k": 5,
+        "top_k_overlap": 0.25,
+        "sign_agreement": 0.75,
+        "rank_correlation": 0.3495,
+        "shared_features": [
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "after_hours_logon_count",
+          "email_attachment_mb",
+          "external_email_count"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "file_event_count",
+          "file_to_removable_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 7.0,
+          "shap_value": 0.2637434475677499,
+          "lime_weight": 0.3051819025612665,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.5689253501290163
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 2.0,
+          "shap_value": 0.26402794472920615,
+          "lime_weight": 0.21153241155082184,
+          "shap_rank": 0,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.475560356280028
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 4.5491790771484375,
+          "shap_value": 0.1460346708068142,
+          "lime_weight": 0.04843149432720691,
+          "shap_rank": 2,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.19446616513402112
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 1.0,
+          "shap_value": 0.09267854604149818,
+          "lime_weight": 0.04812374419473988,
+          "shap_rank": 3,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.14080229023623805
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.019953283892898573,
+          "lime_weight": -0.11677132079203187,
+          "shap_rank": 8,
+          "lime_rank": 2,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.13672460468493045
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 3.0,
+          "shap_value": 0.061348334370398314,
+          "lime_weight": 0.05123344636340805,
+          "shap_rank": 4,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.11258178073380637
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 2.0,
+          "shap_value": 0.051272749689552415,
+          "lime_weight": 0.05799467894189265,
+          "shap_rank": 6,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.10926742863144506
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 7.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.08401803587036054,
+          "shap_rank": 12,
+          "lime_rank": 3,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.08401803587036054
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 1.0,
+          "shap_value": 0.01658862714825915,
+          "lime_weight": 0.03997326380041601,
+          "shap_rank": 9,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05656189094867516
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 4.0,
+          "shap_value": 0.051979954741280726,
+          "lime_weight": 0.0027855132220738097,
+          "shap_rank": 5,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05476546796335453
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.051641234374107906,
+          "shap_rank": 11,
+          "lime_rank": 5,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.051641234374107906
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 54.0,
+          "shap_value": 0.02011500764448898,
+          "lime_weight": 0.00473556244681649,
+          "shap_rank": 7,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.02485057009130547
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 4.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.011871331648954934,
+          "shap_rank": 13,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.011871331648954934
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.0013028884886508477,
+          "shap_rank": 10,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0013028884886508477
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Sensitive file types (7), Suspicious site visits (2), Attachment volume (MB) (4.55) and After-hours logons (1). SHAP and LIME independently agree on Sensitive file types, Suspicious site visits (weak agreement, score 0.42).",
+      "rank": 4,
+      "instance_id": "UD-029309",
+      "row_index": 29309,
+      "user": "ACM1210",
+      "day": "2010-06-01",
+      "ground_truth": 1,
+      "scenario": "exfil-removable",
+      "observed": {
+        "logon_count": 4.0,
+        "after_hours_logon_count": 1.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 1.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 7.0,
+        "file_to_removable_count": 2.0,
+        "sensitive_file_count": 7.0,
+        "http_request_count": 54.0,
+        "suspicious_site_visits": 2.0,
+        "email_sent_count": 4.0,
+        "external_email_count": 3.0,
+        "email_attachment_mb": 4.5491790771484375
+      }
+    },
+    {
+      "prediction": 0.9997779726982117,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9997779726982117,
+        "sum_check": 0.999778,
+        "values": {
+          "logon_count": 0.05189564648112224,
+          "after_hours_logon_count": 0.39166431741711855,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.1268830294957354,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.0,
+          "file_event_count": 0.034271412800505184,
+          "file_to_removable_count": 0.0063638311486422195,
+          "sensitive_file_count": 0.03184013346650839,
+          "http_request_count": -0.01463035320329642,
+          "suspicious_site_visits": 0.3311375728368781,
+          "email_sent_count": 0.04943893108098289,
+          "external_email_count": 0.0,
+          "email_attachment_mb": -0.021239912484060458
+        }
+      },
+      "lime": {
+        "intercept": 0.14525466375194235,
+        "local_r2": 0.12700852818671116,
+        "local_prediction": 0.5549921171807111,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.03823806091754739,
+          "after_hours_logon_count": 0.09449940961331069,
+          "weekend_logon_count": 0.01392755455695865,
+          "distinct_pcs_used": 0.12082076621676043,
+          "device_connect_count": -0.016388170235914414,
+          "after_hours_device_count": -0.04033342868692722,
+          "file_event_count": 0.04642196604313041,
+          "file_to_removable_count": -0.027053700894467837,
+          "sensitive_file_count": -0.046286824246407406,
+          "http_request_count": 0.016499453442439742,
+          "suspicious_site_visits": 0.2464795151213756,
+          "email_sent_count": 0.027221586003678834,
+          "external_email_count": -0.046819682345526,
+          "email_attachment_mb": -0.017489052077190155
+        },
+        "conditions": [
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.2464795151213756
+          },
+          {
+            "condition": "distinct_pcs_used > 1.00",
+            "readable": "Distinct hosts used > 1.00",
+            "weight": 0.12082076621676043
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.09449940961331069
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.046819682345526
+          },
+          {
+            "condition": "2.00 < file_event_count <= 3.00",
+            "readable": "2.00 < File operations <= 3.00",
+            "weight": 0.04642196604313041
+          },
+          {
+            "condition": "2.00 < sensitive_file_count <= 3.00",
+            "readable": "2.00 < Sensitive file types <= 3.00",
+            "weight": -0.046286824246407406
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.04033342868692722
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": 0.03823806091754739
+          },
+          {
+            "condition": "email_sent_count <= 1.00",
+            "readable": "Emails sent <= 1.00",
+            "weight": 0.027221586003678834
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.027053700894467837
+          },
+          {
+            "condition": "email_attachment_mb <= 0.00",
+            "readable": "Attachment volume (MB) <= 0.00",
+            "weight": -0.017489052077190155
+          },
+          {
+            "condition": "http_request_count <= 30.00",
+            "readable": "HTTP requests <= 30.00",
+            "weight": 0.016499453442439742
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.016388170235914414
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.01392755455695865
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.587,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.578,
+        "shared_features": [
+          "after_hours_logon_count",
+          "distinct_pcs_used",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "email_sent_count",
+          "logon_count"
+        ],
+        "lime_only": [
+          "external_email_count",
+          "file_event_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 5.0,
+          "shap_value": 0.3311375728368781,
+          "lime_weight": 0.2464795151213756,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.5776170879582537
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 3.0,
+          "shap_value": 0.39166431741711855,
+          "lime_weight": 0.09449940961331069,
+          "shap_rank": 0,
+          "lime_rank": 2,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.4861637270304292
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 2.0,
+          "shap_value": 0.1268830294957354,
+          "lime_weight": 0.12082076621676043,
+          "shap_rank": 2,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.24770379571249584
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 3.0,
+          "shap_value": 0.05189564648112224,
+          "lime_weight": 0.03823806091754739,
+          "shap_rank": 3,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.09013370739866963
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 3.0,
+          "shap_value": 0.034271412800505184,
+          "lime_weight": 0.04642196604313041,
+          "shap_rank": 5,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.08069337884363559
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 3.0,
+          "shap_value": 0.03184013346650839,
+          "lime_weight": -0.046286824246407406,
+          "shap_rank": 6,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07812695771291579
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 0.0,
+          "shap_value": 0.04943893108098289,
+          "lime_weight": 0.027221586003678834,
+          "shap_rank": 4,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07666051708466173
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.046819682345526,
+          "shap_rank": 13,
+          "lime_rank": 3,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.046819682345526
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.04033342868692722,
+          "shap_rank": 11,
+          "lime_rank": 6,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.04033342868692722
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.0,
+          "shap_value": -0.021239912484060458,
+          "lime_weight": -0.017489052077190155,
+          "shap_rank": 7,
+          "lime_rank": 10,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03872896456125061
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.0063638311486422195,
+          "lime_weight": -0.027053700894467837,
+          "shap_rank": 9,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03341753204311006
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 16.0,
+          "shap_value": -0.01463035320329642,
+          "lime_weight": 0.016499453442439742,
+          "shap_rank": 8,
+          "lime_rank": 11,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.031129806645736162
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.016388170235914414,
+          "shap_rank": 12,
+          "lime_rank": 12,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.016388170235914414
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.01392755455695865,
+          "shap_rank": 10,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.01392755455695865
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Suspicious site visits (5), After-hours logons (3), Distinct hosts used (2) and Logon events (3). SHAP and LIME independently agree on Suspicious site visits, After-hours logons, Distinct hosts used (moderate agreement, score 0.59). Counter-indicators reducing the score: Attachment volume (MB), HTTP requests.",
+      "rank": 5,
+      "instance_id": "UD-016782",
+      "row_index": 16782,
+      "user": "ACM1054",
+      "day": "2010-03-30",
+      "ground_truth": 1,
+      "scenario": "disgruntled",
+      "observed": {
+        "logon_count": 3.0,
+        "after_hours_logon_count": 3.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 2.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 3.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 3.0,
+        "http_request_count": 16.0,
+        "suspicious_site_visits": 5.0,
+        "email_sent_count": 0.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 0.0
+      }
+    },
+    {
+      "prediction": 0.9997363686561584,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9997363686561584,
+        "sum_check": 0.999736,
+        "values": {
+          "logon_count": -0.008271237722058733,
+          "after_hours_logon_count": 0.15439599973611642,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": -0.01399315095689597,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.008882003365172666,
+          "file_event_count": 0.055873337757230766,
+          "file_to_removable_count": 0.02002625759359264,
+          "sensitive_file_count": 0.08369137228021892,
+          "http_request_count": 0.0,
+          "suspicious_site_visits": 0.18833964670272338,
+          "email_sent_count": 0.0,
+          "external_email_count": 0.007161806436317742,
+          "email_attachment_mb": 0.49147696980566496
+        }
+      },
+      "lime": {
+        "intercept": 0.15723224909883318,
+        "local_r2": 0.40055984914511267,
+        "local_prediction": 0.6478686624161218,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.0382049004787605,
+          "after_hours_logon_count": 0.07493592688151514,
+          "weekend_logon_count": 0.0399116291585673,
+          "distinct_pcs_used": -0.08300853038280553,
+          "device_connect_count": -0.0281108544349472,
+          "after_hours_device_count": -0.05000907913880196,
+          "file_event_count": -0.005090870398919373,
+          "file_to_removable_count": -0.05129895995530049,
+          "sensitive_file_count": 0.32564620782537607,
+          "http_request_count": -0.0022958382883523794,
+          "suspicious_site_visits": 0.25775116150740396,
+          "email_sent_count": -0.026335251357076265,
+          "external_email_count": -0.03149623318473081,
+          "email_attachment_mb": 0.03183220460659974
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.32564620782537607
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.25775116150740396
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.08300853038280553
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.07493592688151514
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.05129895995530049
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.05000907913880196
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.0399116291585673
+          },
+          {
+            "condition": "1.00 < logon_count <= 2.00",
+            "readable": "1.00 < Logon events <= 2.00",
+            "weight": 0.0382049004787605
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.03183220460659974
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.03149623318473081
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.0281108544349472
+          },
+          {
+            "condition": "3.00 < email_sent_count <= 4.00",
+            "readable": "3.00 < Emails sent <= 4.00",
+            "weight": -0.026335251357076265
+          },
+          {
+            "condition": "3.00 < file_event_count <= 6.00",
+            "readable": "3.00 < File operations <= 6.00",
+            "weight": -0.005090870398919373
+          },
+          {
+            "condition": "http_request_count > 58.00",
+            "readable": "HTTP requests > 58.00",
+            "weight": -0.0022958382883523794
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5468,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.7143,
+        "rank_correlation": 0.5912,
+        "shared_features": [
+          "after_hours_logon_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "email_attachment_mb",
+          "file_event_count"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "file_to_removable_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 8.987649917602539,
+          "shap_value": 0.49147696980566496,
+          "lime_weight": 0.03183220460659974,
+          "shap_rank": 0,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.5233091744122647
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 1.0,
+          "shap_value": 0.18833964670272338,
+          "lime_weight": 0.25775116150740396,
+          "shap_rank": 1,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.44609080821012737
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 4.0,
+          "shap_value": 0.08369137228021892,
+          "lime_weight": 0.32564620782537607,
+          "shap_rank": 3,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.40933758010559496
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 2.0,
+          "shap_value": 0.15439599973611642,
+          "lime_weight": 0.07493592688151514,
+          "shap_rank": 2,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.22933192661763158
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": -0.01399315095689597,
+          "lime_weight": -0.08300853038280553,
+          "shap_rank": 6,
+          "lime_rank": 2,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.09700168133970151
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.02002625759359264,
+          "lime_weight": -0.05129895995530049,
+          "shap_rank": 5,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07132521754889312
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 5.0,
+          "shap_value": 0.055873337757230766,
+          "lime_weight": -0.005090870398919373,
+          "shap_rank": 4,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.06096420815615014
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.008882003365172666,
+          "lime_weight": -0.05000907913880196,
+          "shap_rank": 7,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05889108250397462
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 2.0,
+          "shap_value": -0.008271237722058733,
+          "lime_weight": 0.0382049004787605,
+          "shap_rank": 8,
+          "lime_rank": 7,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.046476138200819236
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.0399116291585673,
+          "shap_rank": 11,
+          "lime_rank": 6,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0399116291585673
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.007161806436317742,
+          "lime_weight": -0.03149623318473081,
+          "shap_rank": 9,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03865803962104855
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.0281108544349472,
+          "shap_rank": 10,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0281108544349472
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 4.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.026335251357076265,
+          "shap_rank": 12,
+          "lime_rank": 11,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.026335251357076265
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 69.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.0022958382883523794,
+          "shap_rank": 13,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0022958382883523794
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Attachment volume (MB) (8.99), Suspicious site visits (1), Sensitive file types (4) and After-hours logons (2). SHAP and LIME independently agree on Suspicious site visits, Sensitive file types, After-hours logons (moderate agreement, score 0.55). Counter-indicators reducing the score: Distinct hosts used, Logon events.",
+      "rank": 6,
+      "instance_id": "UD-014908",
+      "row_index": 14908,
+      "user": "ACM1137",
+      "day": "2010-03-19",
+      "ground_truth": 1,
+      "scenario": "ip-theft-email",
+      "observed": {
+        "logon_count": 2.0,
+        "after_hours_logon_count": 2.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 5.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 4.0,
+        "http_request_count": 69.0,
+        "suspicious_site_visits": 1.0,
+        "email_sent_count": 4.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 8.987649917602539
+      }
+    },
+    {
+      "prediction": 0.9996901750564575,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9996901750564575,
+        "sum_check": 0.99969,
+        "values": {
+          "logon_count": 0.0345587227599166,
+          "after_hours_logon_count": 0.19746652047546023,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.0,
+          "device_connect_count": 0.019713990176839922,
+          "after_hours_device_count": 0.013909737785561397,
+          "file_event_count": 0.0,
+          "file_to_removable_count": 0.010126021480125454,
+          "sensitive_file_count": 0.23109987866303816,
+          "http_request_count": 0.0,
+          "suspicious_site_visits": 0.24616933104154343,
+          "email_sent_count": 0.009093271247049839,
+          "external_email_count": 0.012240445891326899,
+          "email_attachment_mb": 0.21315889187752005
+        }
+      },
+      "lime": {
+        "intercept": 0.1351076525463482,
+        "local_r2": 0.43750114453925415,
+        "local_prediction": 0.6682938915601782,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.01854031536421867,
+          "after_hours_logon_count": 0.1274348630824086,
+          "weekend_logon_count": 0.050981570439827296,
+          "distinct_pcs_used": -0.09861926374948896,
+          "device_connect_count": -0.026313961238531233,
+          "after_hours_device_count": -0.052486995127718004,
+          "file_event_count": -0.09993372110832065,
+          "file_to_removable_count": -0.034644343178785085,
+          "sensitive_file_count": 0.33387445179022696,
+          "http_request_count": -0.01541536342206256,
+          "suspicious_site_visits": 0.2399434500028375,
+          "email_sent_count": 0.02120993926291309,
+          "external_email_count": 0.019522755231702524,
+          "email_attachment_mb": 0.04909254166460191
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.33387445179022696
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.2399434500028375
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.1274348630824086
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.09993372110832065
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.09861926374948896
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.052486995127718004
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.050981570439827296
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.04909254166460191
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.034644343178785085
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.026313961238531233
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": 0.02120993926291309
+          },
+          {
+            "condition": "0.00 < external_email_count <= 1.00",
+            "readable": "0.00 < External recipients <= 1.00",
+            "weight": 0.019522755231702524
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": 0.01854031536421867
+          },
+          {
+            "condition": "http_request_count > 58.00",
+            "readable": "HTTP requests > 58.00",
+            "weight": -0.01541536342206256
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.509,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.7143,
+        "rank_correlation": 0.4022,
+        "shared_features": [
+          "after_hours_logon_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "email_attachment_mb",
+          "logon_count"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "file_event_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 6.0,
+          "shap_value": 0.23109987866303816,
+          "lime_weight": 0.33387445179022696,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.5649743304532651
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 1.0,
+          "shap_value": 0.24616933104154343,
+          "lime_weight": 0.2399434500028375,
+          "shap_rank": 0,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.48611278104438094
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 2.0,
+          "shap_value": 0.19746652047546023,
+          "lime_weight": 0.1274348630824086,
+          "shap_rank": 3,
+          "lime_rank": 2,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.3249013835578688
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 5.749524116516113,
+          "shap_value": 0.21315889187752005,
+          "lime_weight": 0.04909254166460191,
+          "shap_rank": 2,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.26225143354212194
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 8.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.09993372110832065,
+          "shap_rank": 12,
+          "lime_rank": 3,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.09993372110832065
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.09861926374948896,
+          "shap_rank": 11,
+          "lime_rank": 4,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.09861926374948896
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.013909737785561397,
+          "lime_weight": -0.052486995127718004,
+          "shap_rank": 6,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.0663967329132794
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 4.0,
+          "shap_value": 0.0345587227599166,
+          "lime_weight": 0.01854031536421867,
+          "shap_rank": 4,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05309903812413527
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.050981570439827296,
+          "shap_rank": 10,
+          "lime_rank": 6,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.050981570439827296
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.019713990176839922,
+          "lime_weight": -0.026313961238531233,
+          "shap_rank": 5,
+          "lime_rank": 9,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04602795141537115
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.010126021480125454,
+          "lime_weight": -0.034644343178785085,
+          "shap_rank": 8,
+          "lime_rank": 8,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04477036465891054
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 1.0,
+          "shap_value": 0.012240445891326899,
+          "lime_weight": 0.019522755231702524,
+          "shap_rank": 7,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.031763201123029425
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 3.0,
+          "shap_value": 0.009093271247049839,
+          "lime_weight": 0.02120993926291309,
+          "shap_rank": 9,
+          "lime_rank": 10,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03030321050996293
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 62.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.01541536342206256,
+          "shap_rank": 13,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.01541536342206256
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Sensitive file types (6), Suspicious site visits (1), After-hours logons (2) and Attachment volume (MB) (5.75). SHAP and LIME independently agree on Sensitive file types, Suspicious site visits, After-hours logons (moderate agreement, score 0.51).",
+      "rank": 7,
+      "instance_id": "UD-020339",
+      "row_index": 20339,
+      "user": "ACM1090",
+      "day": "2010-04-16",
+      "ground_truth": 1,
+      "scenario": "ip-theft-email",
+      "observed": {
+        "logon_count": 4.0,
+        "after_hours_logon_count": 2.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 8.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 6.0,
+        "http_request_count": 62.0,
+        "suspicious_site_visits": 1.0,
+        "email_sent_count": 3.0,
+        "external_email_count": 1.0,
+        "email_attachment_mb": 5.749524116516113
+      }
+    },
+    {
+      "prediction": 0.9996578693389893,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9996578693389893,
+        "sum_check": 0.999658,
+        "values": {
+          "logon_count": 0.028360335135525667,
+          "after_hours_logon_count": 0.12763940557273454,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.027929196124428676,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.17859625643153776,
+          "file_event_count": -0.01896535526911214,
+          "file_to_removable_count": 0.0,
+          "sensitive_file_count": 0.33189201436997257,
+          "http_request_count": 0.0,
+          "suspicious_site_visits": 0.33993815935288013,
+          "email_sent_count": 0.009180081021216232,
+          "external_email_count": 0.006169921425597093,
+          "email_attachment_mb": -0.04323550848386679
+        }
+      },
+      "lime": {
+        "intercept": 0.049780244005008155,
+        "local_r2": 0.4153693286976422,
+        "local_prediction": 0.6428340044443157,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.014259741514582465,
+          "after_hours_logon_count": 0.04651894091410658,
+          "weekend_logon_count": 0.01970468704726762,
+          "distinct_pcs_used": -0.07503292722179794,
+          "device_connect_count": 0.02535397801334264,
+          "after_hours_device_count": 0.03589309730670685,
+          "file_event_count": -0.08397724419351314,
+          "file_to_removable_count": 0.037918893026563975,
+          "sensitive_file_count": 0.31753828488690244,
+          "http_request_count": -0.0017345938527579129,
+          "suspicious_site_visits": 0.27377073556110604,
+          "email_sent_count": 0.009389730190774558,
+          "external_email_count": -0.004026367412360433,
+          "email_attachment_mb": -0.022523195341616124
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.31753828488690244
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.27377073556110604
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.08397724419351314
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.07503292722179794
+          },
+          {
+            "condition": "0.00 < after_hours_logon_count <= 1.00",
+            "readable": "0.00 < After-hours logons <= 1.00",
+            "weight": 0.04651894091410658
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.037918893026563975
+          },
+          {
+            "condition": "after_hours_device_count > 0.00",
+            "readable": "After-hours USB connects > 0.00",
+            "weight": 0.03589309730670685
+          },
+          {
+            "condition": "device_connect_count > 0.00",
+            "readable": "USB connects > 0.00",
+            "weight": 0.02535397801334264
+          },
+          {
+            "condition": "email_attachment_mb <= 0.00",
+            "readable": "Attachment volume (MB) <= 0.00",
+            "weight": -0.022523195341616124
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.01970468704726762
+          },
+          {
+            "condition": "1.00 < logon_count <= 2.00",
+            "readable": "1.00 < Logon events <= 2.00",
+            "weight": 0.014259741514582465
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": 0.009389730190774558
+          },
+          {
+            "condition": "0.00 < external_email_count <= 1.00",
+            "readable": "0.00 < External recipients <= 1.00",
+            "weight": -0.004026367412360433
+          },
+          {
+            "condition": "http_request_count <= 30.00",
+            "readable": "HTTP requests <= 30.00",
+            "weight": -0.0017345938527579129
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5932,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.6088,
+        "shared_features": [
+          "after_hours_logon_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "after_hours_device_count",
+          "email_attachment_mb"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "file_event_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 8.0,
+          "shap_value": 0.33189201436997257,
+          "lime_weight": 0.31753828488690244,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.649430299256875
+        },
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 4.0,
+          "shap_value": 0.33993815935288013,
+          "lime_weight": 0.27377073556110604,
+          "shap_rank": 0,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.6137088949139862
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 2.0,
+          "shap_value": 0.17859625643153776,
+          "lime_weight": 0.03589309730670685,
+          "shap_rank": 2,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.21448935373824463
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 1.0,
+          "shap_value": 0.12763940557273454,
+          "lime_weight": 0.04651894091410658,
+          "shap_rank": 3,
+          "lime_rank": 4,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.17415834648684111
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.027929196124428676,
+          "lime_weight": -0.07503292722179794,
+          "shap_rank": 6,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.10296212334622662
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 10.0,
+          "shap_value": -0.01896535526911214,
+          "lime_weight": -0.08397724419351314,
+          "shap_rank": 7,
+          "lime_rank": 2,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.10294259946262528
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.0,
+          "shap_value": -0.04323550848386679,
+          "lime_weight": -0.022523195341616124,
+          "shap_rank": 4,
+          "lime_rank": 8,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.06575870382548292
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 2.0,
+          "shap_value": 0.028360335135525667,
+          "lime_weight": 0.014259741514582465,
+          "shap_rank": 5,
+          "lime_rank": 10,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.042620076650108134
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.037918893026563975,
+          "shap_rank": 12,
+          "lime_rank": 5,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.037918893026563975
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 2.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.02535397801334264,
+          "shap_rank": 11,
+          "lime_rank": 7,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.02535397801334264
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.01970468704726762,
+          "shap_rank": 10,
+          "lime_rank": 9,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.01970468704726762
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 2.0,
+          "shap_value": 0.009180081021216232,
+          "lime_weight": 0.009389730190774558,
+          "shap_rank": 8,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.01856981121199079
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 1.0,
+          "shap_value": 0.006169921425597093,
+          "lime_weight": -0.004026367412360433,
+          "shap_rank": 9,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.010196288837957526
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 29.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.0017345938527579129,
+          "shap_rank": 13,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.0017345938527579129
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 100.0% to this user-day. The decision was driven primarily by Sensitive file types (8), Suspicious site visits (4), After-hours USB connects (2) and After-hours logons (1). SHAP and LIME independently agree on Sensitive file types, Suspicious site visits, After-hours logons (moderate agreement, score 0.59). Counter-indicators reducing the score: File operations, Attachment volume (MB).",
+      "rank": 8,
+      "instance_id": "UD-011632",
+      "row_index": 11632,
+      "user": "ACM1136",
+      "day": "2010-03-03",
+      "ground_truth": 1,
+      "scenario": "disgruntled",
+      "observed": {
+        "logon_count": 2.0,
+        "after_hours_logon_count": 1.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 2.0,
+        "after_hours_device_count": 2.0,
+        "file_event_count": 10.0,
+        "file_to_removable_count": 1.0,
+        "sensitive_file_count": 8.0,
+        "http_request_count": 29.0,
+        "suspicious_site_visits": 4.0,
+        "email_sent_count": 2.0,
+        "external_email_count": 1.0,
+        "email_attachment_mb": 0.0
+      }
+    },
+    {
+      "prediction": 0.9994841814041138,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9994841814041138,
+        "sum_check": 0.999484,
+        "values": {
+          "logon_count": 0.06655469853582277,
+          "after_hours_logon_count": 0.2940909771953659,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": 0.11812858444844249,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.0,
+          "file_event_count": 0.03249715651268838,
+          "file_to_removable_count": 0.0,
+          "sensitive_file_count": 0.11806293035803347,
+          "http_request_count": -0.027181010826983765,
+          "suspicious_site_visits": 0.27439008314855934,
+          "email_sent_count": 0.01864434422356415,
+          "external_email_count": 0.02592176986368837,
+          "email_attachment_mb": 0.06622128428685714
+        }
+      },
+      "lime": {
+        "intercept": 0.03783315815349742,
+        "local_r2": 0.396167689311968,
+        "local_prediction": 0.7731669151313344,
+        "units": "raw",
+        "values": {
+          "logon_count": -0.009950069733015597,
+          "after_hours_logon_count": 0.06942880123803732,
+          "weekend_logon_count": 0.03008155865121632,
+          "distinct_pcs_used": 0.10806000424436596,
+          "device_connect_count": -0.013559803124529876,
+          "after_hours_device_count": -0.052345818094662336,
+          "file_event_count": -0.0063147861978241435,
+          "file_to_removable_count": -0.03394692929221033,
+          "sensitive_file_count": 0.31790408392526825,
+          "http_request_count": 0.012526426500261461,
+          "suspicious_site_visits": 0.2366176753770618,
+          "email_sent_count": -0.00993646028324612,
+          "external_email_count": 0.034788808789805906,
+          "email_attachment_mb": 0.051980264977308295
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.31790408392526825
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.2366176753770618
+          },
+          {
+            "condition": "distinct_pcs_used > 1.00",
+            "readable": "Distinct hosts used > 1.00",
+            "weight": 0.10806000424436596
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.06942880123803732
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.052345818094662336
+          },
+          {
+            "condition": "email_attachment_mb > 0.27",
+            "readable": "Attachment volume (MB) > 0.27",
+            "weight": 0.051980264977308295
+          },
+          {
+            "condition": "external_email_count > 1.00",
+            "readable": "External recipients > 1.00",
+            "weight": 0.034788808789805906
+          },
+          {
+            "condition": "file_to_removable_count <= 0.00",
+            "readable": "Copies to removable media <= 0.00",
+            "weight": -0.03394692929221033
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.03008155865121632
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.013559803124529876
+          },
+          {
+            "condition": "30.00 < http_request_count <= 43.00",
+            "readable": "30.00 < HTTP requests <= 43.00",
+            "weight": 0.012526426500261461
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": -0.009950069733015597
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": -0.00993646028324612
+          },
+          {
+            "condition": "3.00 < file_event_count <= 6.00",
+            "readable": "3.00 < File operations <= 6.00",
+            "weight": -0.0063147861978241435
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.6217,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.6667,
+        "sign_agreement": 0.6667,
+        "rank_correlation": 0.4418,
+        "shared_features": [
+          "after_hours_logon_count",
+          "distinct_pcs_used",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "logon_count"
+        ],
+        "lime_only": [
+          "after_hours_device_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 2.0,
+          "shap_value": 0.27439008314855934,
+          "lime_weight": 0.2366176753770618,
+          "shap_rank": 1,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.5110077585256212
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 4.0,
+          "shap_value": 0.11806293035803347,
+          "lime_weight": 0.31790408392526825,
+          "shap_rank": 3,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.43596701428330176
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 2.0,
+          "shap_value": 0.2940909771953659,
+          "lime_weight": 0.06942880123803732,
+          "shap_rank": 0,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.3635197784334032
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 2.0,
+          "shap_value": 0.11812858444844249,
+          "lime_weight": 0.10806000424436596,
+          "shap_rank": 2,
+          "lime_rank": 2,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.22618858869280845
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 1.7308197021484375,
+          "shap_value": 0.06622128428685714,
+          "lime_weight": 0.051980264977308295,
+          "shap_rank": 5,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.11820154926416543
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 3.0,
+          "shap_value": 0.06655469853582277,
+          "lime_weight": -0.009950069733015597,
+          "shap_rank": 4,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07650476826883837
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 2.0,
+          "shap_value": 0.02592176986368837,
+          "lime_weight": 0.034788808789805906,
+          "shap_rank": 8,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.060710578653494274
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.052345818094662336,
+          "shap_rank": 13,
+          "lime_rank": 4,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.052345818094662336
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 34.0,
+          "shap_value": -0.027181010826983765,
+          "lime_weight": 0.012526426500261461,
+          "shap_rank": 7,
+          "lime_rank": 10,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03970743732724523
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 4.0,
+          "shap_value": 0.03249715651268838,
+          "lime_weight": -0.0063147861978241435,
+          "shap_rank": 6,
+          "lime_rank": 13,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03881194271051252
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.03394692929221033,
+          "shap_rank": 12,
+          "lime_rank": 7,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.03394692929221033
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.03008155865121632,
+          "shap_rank": 11,
+          "lime_rank": 8,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.03008155865121632
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 2.0,
+          "shap_value": 0.01864434422356415,
+          "lime_weight": -0.00993646028324612,
+          "shap_rank": 9,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.02858080450681027
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.013559803124529876,
+          "shap_rank": 10,
+          "lime_rank": 9,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.013559803124529876
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 99.9% to this user-day. The decision was driven primarily by Suspicious site visits (2), Sensitive file types (4), After-hours logons (2) and Distinct hosts used (2). SHAP and LIME independently agree on Suspicious site visits, Sensitive file types, After-hours logons, Distinct hosts used (moderate agreement, score 0.62). Counter-indicators reducing the score: HTTP requests.",
+      "rank": 9,
+      "instance_id": "UD-023213",
+      "row_index": 23213,
+      "user": "ACM1222",
+      "day": "2010-04-30",
+      "ground_truth": 1,
+      "scenario": "disgruntled",
+      "observed": {
+        "logon_count": 3.0,
+        "after_hours_logon_count": 2.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 2.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 4.0,
+        "file_to_removable_count": 0.0,
+        "sensitive_file_count": 4.0,
+        "http_request_count": 34.0,
+        "suspicious_site_visits": 2.0,
+        "email_sent_count": 2.0,
+        "external_email_count": 2.0,
+        "email_attachment_mb": 1.7308197021484375
+      }
+    },
+    {
+      "prediction": 0.999159574508667,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.999159574508667,
+        "sum_check": 0.99916,
+        "values": {
+          "logon_count": 0.0,
+          "after_hours_logon_count": 0.09028396618269903,
+          "weekend_logon_count": 0.011830749384465747,
+          "distinct_pcs_used": 0.0,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": -0.015624229360075683,
+          "file_event_count": -0.12405646593912426,
+          "file_to_removable_count": 0.02200994541378503,
+          "sensitive_file_count": 0.3632682063769028,
+          "http_request_count": 0.008060085381413229,
+          "suspicious_site_visits": 0.6163721008927738,
+          "email_sent_count": 0.03674871912894782,
+          "external_email_count": 0.0,
+          "email_attachment_mb": -0.02188686661119634
+        }
+      },
+      "lime": {
+        "intercept": 0.17509893477004224,
+        "local_r2": 0.4106463713169364,
+        "local_prediction": 0.5368749276029334,
+        "units": "raw",
+        "values": {
+          "logon_count": -0.002727631795559465,
+          "after_hours_logon_count": 0.060937881153017404,
+          "weekend_logon_count": -0.039104593770390585,
+          "distinct_pcs_used": -0.07665702514891388,
+          "device_connect_count": -0.016902123501862612,
+          "after_hours_device_count": -0.06286657829922193,
+          "file_event_count": -0.08461338214058597,
+          "file_to_removable_count": 0.037322360778192454,
+          "sensitive_file_count": 0.3176283282836752,
+          "http_request_count": 0.00803923643028306,
+          "suspicious_site_visits": 0.26622614244582316,
+          "email_sent_count": 0.0008354207599137267,
+          "external_email_count": -0.02650653080242395,
+          "email_attachment_mb": -0.019835511559055368
+        },
+        "conditions": [
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.3176283282836752
+          },
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.26622614244582316
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.08461338214058597
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.07665702514891388
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.06286657829922193
+          },
+          {
+            "condition": "0.00 < after_hours_logon_count <= 1.00",
+            "readable": "0.00 < After-hours logons <= 1.00",
+            "weight": 0.060937881153017404
+          },
+          {
+            "condition": "weekend_logon_count > 0.00",
+            "readable": "Weekend logons > 0.00",
+            "weight": -0.039104593770390585
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.037322360778192454
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.02650653080242395
+          },
+          {
+            "condition": "email_attachment_mb <= 0.00",
+            "readable": "Attachment volume (MB) <= 0.00",
+            "weight": -0.019835511559055368
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": -0.016902123501862612
+          },
+          {
+            "condition": "http_request_count > 58.00",
+            "readable": "HTTP requests > 58.00",
+            "weight": 0.00803923643028306
+          },
+          {
+            "condition": "logon_count <= 1.00",
+            "readable": "Logon events <= 1.00",
+            "weight": -0.002727631795559465
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": 0.0008354207599137267
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5774,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.5297,
+        "shared_features": [
+          "file_event_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "after_hours_logon_count",
+          "email_sent_count"
+        ],
+        "lime_only": [
+          "after_hours_device_count",
+          "distinct_pcs_used"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 4.0,
+          "shap_value": 0.6163721008927738,
+          "lime_weight": 0.26622614244582316,
+          "shap_rank": 0,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.882598243338597
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 13.0,
+          "shap_value": 0.3632682063769028,
+          "lime_weight": 0.3176283282836752,
+          "shap_rank": 1,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.680896534660578
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 18.0,
+          "shap_value": -0.12405646593912426,
+          "lime_weight": -0.08461338214058597,
+          "shap_rank": 2,
+          "lime_rank": 2,
+          "direction": "lowers risk",
+          "corroborated": true,
+          "combined_magnitude": 0.20866984807971023
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 1.0,
+          "shap_value": 0.09028396618269903,
+          "lime_weight": 0.060937881153017404,
+          "shap_rank": 3,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.15122184733571642
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": -0.015624229360075683,
+          "lime_weight": -0.06286657829922193,
+          "shap_rank": 7,
+          "lime_rank": 4,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.07849080765929761
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.07665702514891388,
+          "shap_rank": 11,
+          "lime_rank": 3,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.07665702514891388
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 1.0,
+          "shap_value": 0.02200994541378503,
+          "lime_weight": 0.037322360778192454,
+          "shap_rank": 5,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.059332306191977484
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 1.0,
+          "shap_value": 0.011830749384465747,
+          "lime_weight": -0.039104593770390585,
+          "shap_rank": 8,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05093534315485633
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.0,
+          "shap_value": -0.02188686661119634,
+          "lime_weight": -0.019835511559055368,
+          "shap_rank": 6,
+          "lime_rank": 9,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.041722378170251706
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 2.0,
+          "shap_value": 0.03674871912894782,
+          "lime_weight": 0.0008354207599137267,
+          "shap_rank": 4,
+          "lime_rank": 13,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.03758413988886154
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.02650653080242395,
+          "shap_rank": 13,
+          "lime_rank": 8,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.02650653080242395
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.016902123501862612,
+          "shap_rank": 12,
+          "lime_rank": 10,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.016902123501862612
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 74.0,
+          "shap_value": 0.008060085381413229,
+          "lime_weight": 0.00803923643028306,
+          "shap_rank": 9,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.016099321811696286
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.002727631795559465,
+          "shap_rank": 10,
+          "lime_rank": 12,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.002727631795559465
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 99.9% to this user-day. The decision was driven primarily by Suspicious site visits (4), Sensitive file types (13), After-hours logons (1) and Copies to removable media (1). SHAP and LIME independently agree on Suspicious site visits, Sensitive file types, File operations (moderate agreement, score 0.58). Counter-indicators reducing the score: File operations, After-hours USB connects.",
+      "rank": 10,
+      "instance_id": "UD-002711",
+      "row_index": 2711,
+      "user": "ACM1044",
+      "day": "2010-01-17",
+      "ground_truth": 0,
+      "scenario": "",
+      "observed": {
+        "logon_count": 1.0,
+        "after_hours_logon_count": 1.0,
+        "weekend_logon_count": 1.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 18.0,
+        "file_to_removable_count": 1.0,
+        "sensitive_file_count": 13.0,
+        "http_request_count": 74.0,
+        "suspicious_site_visits": 4.0,
+        "email_sent_count": 2.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 0.0
+      }
+    },
+    {
+      "prediction": 0.999056875705719,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.999056875705719,
+        "sum_check": 0.999057,
+        "values": {
+          "logon_count": 0.0,
+          "after_hours_logon_count": 0.23038738719038823,
+          "weekend_logon_count": 0.0,
+          "distinct_pcs_used": -0.012753964156995479,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.02309357509646719,
+          "file_event_count": 0.00666360815798481,
+          "file_to_removable_count": 0.02327219340367206,
+          "sensitive_file_count": 0.34928078518425115,
+          "http_request_count": 0.008662038560547246,
+          "suspicious_site_visits": 0.3684210158979521,
+          "email_sent_count": 0.014845568044512791,
+          "external_email_count": 0.0,
+          "email_attachment_mb": -0.024968695331136614
+        }
+      },
+      "lime": {
+        "intercept": 0.06137474614871438,
+        "local_r2": 0.3975231808387417,
+        "local_prediction": 0.6684717444045278,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.003905719077814358,
+          "after_hours_logon_count": 0.09621858489247977,
+          "weekend_logon_count": 0.04352321299088371,
+          "distinct_pcs_used": -0.04369174089033521,
+          "device_connect_count": 0.03173821774901316,
+          "after_hours_device_count": -0.042248785765130255,
+          "file_event_count": -0.10364091165283562,
+          "file_to_removable_count": 0.03181605958660728,
+          "sensitive_file_count": 0.2978388719534594,
+          "http_request_count": 0.014319540328299024,
+          "suspicious_site_visits": 0.3006134621791631,
+          "email_sent_count": 0.014652599311183425,
+          "external_email_count": -0.019759749415354917,
+          "email_attachment_mb": -0.018188082089433916
+        },
+        "conditions": [
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.3006134621791631
+          },
+          {
+            "condition": "sensitive_file_count > 3.00",
+            "readable": "Sensitive file types > 3.00",
+            "weight": 0.2978388719534594
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.10364091165283562
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.09621858489247977
+          },
+          {
+            "condition": "distinct_pcs_used <= 1.00",
+            "readable": "Distinct hosts used <= 1.00",
+            "weight": -0.04369174089033521
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.04352321299088371
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.042248785765130255
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.03181605958660728
+          },
+          {
+            "condition": "device_connect_count > 0.00",
+            "readable": "USB connects > 0.00",
+            "weight": 0.03173821774901316
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.019759749415354917
+          },
+          {
+            "condition": "email_attachment_mb <= 0.00",
+            "readable": "Attachment volume (MB) <= 0.00",
+            "weight": -0.018188082089433916
+          },
+          {
+            "condition": "1.00 < email_sent_count <= 3.00",
+            "readable": "1.00 < Emails sent <= 3.00",
+            "weight": 0.014652599311183425
+          },
+          {
+            "condition": "http_request_count > 58.00",
+            "readable": "HTTP requests > 58.00",
+            "weight": 0.014319540328299024
+          },
+          {
+            "condition": "1.00 < logon_count <= 2.00",
+            "readable": "1.00 < Logon events <= 2.00",
+            "weight": 0.003905719077814358
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.5677,
+        "verdict": "moderate",
+        "interpretation": "Methods broadly agree; review features cited by only one.",
+        "top_k": 5,
+        "top_k_overlap": 0.4286,
+        "sign_agreement": 0.8571,
+        "rank_correlation": 0.4813,
+        "shared_features": [
+          "after_hours_logon_count",
+          "sensitive_file_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "email_attachment_mb",
+          "file_to_removable_count"
+        ],
+        "lime_only": [
+          "distinct_pcs_used",
+          "file_event_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 3.0,
+          "shap_value": 0.3684210158979521,
+          "lime_weight": 0.3006134621791631,
+          "shap_rank": 0,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.6690344780771152
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 7.0,
+          "shap_value": 0.34928078518425115,
+          "lime_weight": 0.2978388719534594,
+          "shap_rank": 1,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.6471196571377106
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 2.0,
+          "shap_value": 0.23038738719038823,
+          "lime_weight": 0.09621858489247977,
+          "shap_rank": 2,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.326605972082868
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 7.0,
+          "shap_value": 0.00666360815798481,
+          "lime_weight": -0.10364091165283562,
+          "shap_rank": 9,
+          "lime_rank": 2,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.11030451981082043
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.02309357509646719,
+          "lime_weight": -0.042248785765130255,
+          "shap_rank": 5,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.06534236086159745
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 1.0,
+          "shap_value": -0.012753964156995479,
+          "lime_weight": -0.04369174089033521,
+          "shap_rank": 7,
+          "lime_rank": 4,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05644570504733069
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 1.0,
+          "shap_value": 0.02327219340367206,
+          "lime_weight": 0.03181605958660728,
+          "shap_rank": 4,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.055088252990279335
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.04352321299088371,
+          "shap_rank": 11,
+          "lime_rank": 5,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.04352321299088371
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.0,
+          "shap_value": -0.024968695331136614,
+          "lime_weight": -0.018188082089433916,
+          "shap_rank": 3,
+          "lime_rank": 10,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04315677742057053
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 1.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.03173821774901316,
+          "shap_rank": 12,
+          "lime_rank": 8,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.03173821774901316
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 3.0,
+          "shap_value": 0.014845568044512791,
+          "lime_weight": 0.014652599311183425,
+          "shap_rank": 6,
+          "lime_rank": 11,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.029498167355696214
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 71.0,
+          "shap_value": 0.008662038560547246,
+          "lime_weight": 0.014319540328299024,
+          "shap_rank": 8,
+          "lime_rank": 12,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.02298157888884627
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.019759749415354917,
+          "shap_rank": 13,
+          "lime_rank": 9,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.019759749415354917
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 2.0,
+          "shap_value": 0.0,
+          "lime_weight": 0.003905719077814358,
+          "shap_rank": 10,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.003905719077814358
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 99.9% to this user-day. The decision was driven primarily by Suspicious site visits (3), Sensitive file types (7), After-hours logons (2) and File operations (7). SHAP and LIME independently agree on Suspicious site visits, Sensitive file types, After-hours logons (moderate agreement, score 0.57). Counter-indicators reducing the score: Distinct hosts used, Attachment volume (MB).",
+      "rank": 11,
+      "instance_id": "UD-018262",
+      "row_index": 18262,
+      "user": "ACM1165",
+      "day": "2010-04-06",
+      "ground_truth": 1,
+      "scenario": "disgruntled",
+      "observed": {
+        "logon_count": 2.0,
+        "after_hours_logon_count": 2.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 1.0,
+        "device_connect_count": 1.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 7.0,
+        "file_to_removable_count": 1.0,
+        "sensitive_file_count": 7.0,
+        "http_request_count": 71.0,
+        "suspicious_site_visits": 3.0,
+        "email_sent_count": 3.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 0.0
+      }
+    },
+    {
+      "prediction": 0.9988860487937927,
+      "shap": {
+        "base_value": 0.01215336365807558,
+        "prediction": 0.9988860487937927,
+        "sum_check": 0.998886,
+        "values": {
+          "logon_count": 0.035373569219470595,
+          "after_hours_logon_count": 0.4088230021552659,
+          "weekend_logon_count": 0.0068306243144031775,
+          "distinct_pcs_used": 0.08754714256019692,
+          "device_connect_count": 0.0,
+          "after_hours_device_count": 0.0,
+          "file_event_count": 0.009248671046829821,
+          "file_to_removable_count": 0.03049965566205499,
+          "sensitive_file_count": 0.0,
+          "http_request_count": -0.02254841443656303,
+          "suspicious_site_visits": 0.4878556677821165,
+          "email_sent_count": -0.03667586752116195,
+          "external_email_count": 0.0,
+          "email_attachment_mb": -0.020221365646895625
+        }
+      },
+      "lime": {
+        "intercept": 0.13350949438458037,
+        "local_r2": 0.18364114360376504,
+        "local_prediction": 0.5047094687636526,
+        "units": "raw",
+        "values": {
+          "logon_count": 0.016936732369210315,
+          "after_hours_logon_count": 0.1712209332631226,
+          "weekend_logon_count": 0.034710838939740335,
+          "distinct_pcs_used": 0.06260445912155241,
+          "device_connect_count": 4.31184450075401e-05,
+          "after_hours_device_count": -0.06606727525107692,
+          "file_event_count": -0.08343233209604563,
+          "file_to_removable_count": 0.060734536373090973,
+          "sensitive_file_count": -0.08853554320790814,
+          "http_request_count": -0.0011777782684793932,
+          "suspicious_site_visits": 0.27868602435021333,
+          "email_sent_count": 0.027930502702850007,
+          "external_email_count": -0.01053681017006837,
+          "email_attachment_mb": -0.03191743219213676
+        },
+        "conditions": [
+          {
+            "condition": "suspicious_site_visits > 0.00",
+            "readable": "Suspicious site visits > 0.00",
+            "weight": 0.27868602435021333
+          },
+          {
+            "condition": "after_hours_logon_count > 1.00",
+            "readable": "After-hours logons > 1.00",
+            "weight": 0.1712209332631226
+          },
+          {
+            "condition": "1.00 < sensitive_file_count <= 2.00",
+            "readable": "1.00 < Sensitive file types <= 2.00",
+            "weight": -0.08853554320790814
+          },
+          {
+            "condition": "file_event_count > 6.00",
+            "readable": "File operations > 6.00",
+            "weight": -0.08343233209604563
+          },
+          {
+            "condition": "after_hours_device_count <= 0.00",
+            "readable": "After-hours USB connects <= 0.00",
+            "weight": -0.06606727525107692
+          },
+          {
+            "condition": "distinct_pcs_used > 1.00",
+            "readable": "Distinct hosts used > 1.00",
+            "weight": 0.06260445912155241
+          },
+          {
+            "condition": "file_to_removable_count > 0.00",
+            "readable": "Copies to removable media > 0.00",
+            "weight": 0.060734536373090973
+          },
+          {
+            "condition": "weekend_logon_count <= 0.00",
+            "readable": "Weekend logons <= 0.00",
+            "weight": 0.034710838939740335
+          },
+          {
+            "condition": "email_attachment_mb <= 0.00",
+            "readable": "Attachment volume (MB) <= 0.00",
+            "weight": -0.03191743219213676
+          },
+          {
+            "condition": "3.00 < email_sent_count <= 4.00",
+            "readable": "3.00 < Emails sent <= 4.00",
+            "weight": 0.027930502702850007
+          },
+          {
+            "condition": "logon_count > 2.00",
+            "readable": "Logon events > 2.00",
+            "weight": 0.016936732369210315
+          },
+          {
+            "condition": "external_email_count <= 0.00",
+            "readable": "External recipients <= 0.00",
+            "weight": -0.01053681017006837
+          },
+          {
+            "condition": "30.00 < http_request_count <= 43.00",
+            "readable": "30.00 < HTTP requests <= 43.00",
+            "weight": -0.0011777782684793932
+          },
+          {
+            "condition": "device_connect_count <= 0.00",
+            "readable": "USB connects <= 0.00",
+            "weight": 4.31184450075401e-05
+          }
+        ]
+      },
+      "agreement": {
+        "score": 0.3387,
+        "verdict": "weak",
+        "interpretation": "Explainers disagree \u2014 corroborate with raw log evidence before acting.",
+        "top_k": 5,
+        "top_k_overlap": 0.25,
+        "sign_agreement": 0.5,
+        "rank_correlation": 0.3187,
+        "shared_features": [
+          "after_hours_logon_count",
+          "suspicious_site_visits"
+        ],
+        "shap_only": [
+          "distinct_pcs_used",
+          "email_sent_count",
+          "logon_count"
+        ],
+        "lime_only": [
+          "after_hours_device_count",
+          "file_event_count",
+          "sensitive_file_count"
+        ]
+      },
+      "drivers": [
+        {
+          "feature": "suspicious_site_visits",
+          "label": "Suspicious site visits",
+          "category": "Web activity",
+          "forensic_meaning": "Visits to job boards, cloud-drop and leak sites. Signals intent and imminent departure.",
+          "observed_value": 3.0,
+          "shap_value": 0.4878556677821165,
+          "lime_weight": 0.27868602435021333,
+          "shap_rank": 0,
+          "lime_rank": 0,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.7665416921323298
+        },
+        {
+          "feature": "after_hours_logon_count",
+          "label": "After-hours logons",
+          "category": "Authentication",
+          "forensic_meaning": "Logons outside 07:00\u201319:00. A classic precursor to unsupervised data collection.",
+          "observed_value": 3.0,
+          "shap_value": 0.4088230021552659,
+          "lime_weight": 0.1712209332631226,
+          "shap_rank": 1,
+          "lime_rank": 1,
+          "direction": "increases risk",
+          "corroborated": true,
+          "combined_magnitude": 0.5800439354183885
+        },
+        {
+          "feature": "distinct_pcs_used",
+          "label": "Distinct hosts used",
+          "category": "Authentication",
+          "forensic_meaning": "Number of unique machines authenticated to. Lateral movement indicator when it exceeds the user's baseline.",
+          "observed_value": 2.0,
+          "shap_value": 0.08754714256019692,
+          "lime_weight": 0.06260445912155241,
+          "shap_rank": 2,
+          "lime_rank": 5,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.15015160168174935
+        },
+        {
+          "feature": "file_event_count",
+          "label": "File operations",
+          "category": "File activity",
+          "forensic_meaning": "Volume of file reads/writes/copies observed by the endpoint agent.",
+          "observed_value": 10.0,
+          "shap_value": 0.009248671046829821,
+          "lime_weight": -0.08343233209604563,
+          "shap_rank": 8,
+          "lime_rank": 3,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.09268100314287545
+        },
+        {
+          "feature": "file_to_removable_count",
+          "label": "Copies to removable media",
+          "category": "File activity",
+          "forensic_meaning": "Files written from a host to removable media. Direct evidence of data egress.",
+          "observed_value": 4.0,
+          "shap_value": 0.03049965566205499,
+          "lime_weight": 0.060734536373090973,
+          "shap_rank": 5,
+          "lime_rank": 6,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.09123419203514596
+        },
+        {
+          "feature": "sensitive_file_count",
+          "label": "Sensitive file types",
+          "category": "File activity",
+          "forensic_meaning": "Touches on high-risk extensions (.doc/.pdf/.zip/.exe). Distinguishes bulk IP theft from routine work.",
+          "observed_value": 2.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.08853554320790814,
+          "shap_rank": 12,
+          "lime_rank": 2,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.08853554320790814
+        },
+        {
+          "feature": "after_hours_device_count",
+          "label": "After-hours USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable media attached outside business hours \u2014 high evidentiary weight for intentional exfiltration.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.06606727525107692,
+          "shap_rank": 11,
+          "lime_rank": 4,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.06606727525107692
+        },
+        {
+          "feature": "email_sent_count",
+          "label": "Emails sent",
+          "category": "Email",
+          "forensic_meaning": "Outbound message count; the denominator for external-mail ratio.",
+          "observed_value": 4.0,
+          "shap_value": -0.03667586752116195,
+          "lime_weight": 0.027930502702850007,
+          "shap_rank": 3,
+          "lime_rank": 9,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.06460637022401196
+        },
+        {
+          "feature": "logon_count",
+          "label": "Logon events",
+          "category": "Authentication",
+          "forensic_meaning": "Total workstation logons for the day. Extreme values suggest credential sharing or automated access.",
+          "observed_value": 3.0,
+          "shap_value": 0.035373569219470595,
+          "lime_weight": 0.016936732369210315,
+          "shap_rank": 4,
+          "lime_rank": 10,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.05231030158868091
+        },
+        {
+          "feature": "email_attachment_mb",
+          "label": "Attachment volume (MB)",
+          "category": "Email",
+          "forensic_meaning": "Total attachment payload emailed out. Quantifies the size of a potential data loss event.",
+          "observed_value": 0.0,
+          "shap_value": -0.020221365646895625,
+          "lime_weight": -0.03191743219213676,
+          "shap_rank": 7,
+          "lime_rank": 8,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.052138797839032386
+        },
+        {
+          "feature": "weekend_logon_count",
+          "label": "Weekend logons",
+          "category": "Authentication",
+          "forensic_meaning": "Saturday/Sunday access. Correlates with deliberate avoidance of colleague observation.",
+          "observed_value": 0.0,
+          "shap_value": 0.0068306243144031775,
+          "lime_weight": 0.034710838939740335,
+          "shap_rank": 9,
+          "lime_rank": 7,
+          "direction": "increases risk",
+          "corroborated": false,
+          "combined_magnitude": 0.04154146325414351
+        },
+        {
+          "feature": "http_request_count",
+          "label": "HTTP requests",
+          "category": "Web activity",
+          "forensic_meaning": "Web traffic volume for the day; establishes the browsing baseline.",
+          "observed_value": 38.0,
+          "shap_value": -0.02254841443656303,
+          "lime_weight": -0.0011777782684793932,
+          "shap_rank": 6,
+          "lime_rank": 12,
+          "direction": "lowers risk",
+          "corroborated": false,
+          "combined_magnitude": 0.023726192705042424
+        },
+        {
+          "feature": "external_email_count",
+          "label": "External recipients",
+          "category": "Email",
+          "forensic_meaning": "Mail sent to non-corporate domains. Primary network exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": -0.01053681017006837,
+          "shap_rank": 13,
+          "lime_rank": 11,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 0.01053681017006837
+        },
+        {
+          "feature": "device_connect_count",
+          "label": "USB connects",
+          "category": "Removable media",
+          "forensic_meaning": "Removable-media attach events. The primary physical exfiltration channel.",
+          "observed_value": 0.0,
+          "shap_value": 0.0,
+          "lime_weight": 4.31184450075401e-05,
+          "shap_rank": 10,
+          "lime_rank": 13,
+          "direction": "neutral",
+          "corroborated": false,
+          "combined_magnitude": 4.31184450075401e-05
+        }
+      ],
+      "narrative": "The model assigned a very high insider-threat probability of 99.9% to this user-day. The decision was driven primarily by Suspicious site visits (3), After-hours logons (3), Distinct hosts used (2) and File operations (10). SHAP and LIME independently agree on Suspicious site visits, After-hours logons (weak agreement, score 0.34). Counter-indicators reducing the score: Emails sent, Attachment volume (MB).",
+      "rank": 12,
+      "instance_id": "UD-026854",
+      "row_index": 26854,
+      "user": "ACM1005",
+      "day": "2010-05-20",
+      "ground_truth": 0,
+      "scenario": "",
+      "observed": {
+        "logon_count": 3.0,
+        "after_hours_logon_count": 3.0,
+        "weekend_logon_count": 0.0,
+        "distinct_pcs_used": 2.0,
+        "device_connect_count": 0.0,
+        "after_hours_device_count": 0.0,
+        "file_event_count": 10.0,
+        "file_to_removable_count": 4.0,
+        "sensitive_file_count": 2.0,
+        "http_request_count": 38.0,
+        "suspicious_site_visits": 3.0,
+        "email_sent_count": 4.0,
+        "external_email_count": 0.0,
+        "email_attachment_mb": 0.0
+      }
+    }
+  ]
+}

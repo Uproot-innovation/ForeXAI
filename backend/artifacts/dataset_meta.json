@@ -1,0 +1,45 @@
+{
+  "source": "synthetic",
+  "n_user_days": 31546,
+  "n_users": 260,
+  "n_days": 160,
+  "date_start": "2010-01-04",
+  "date_end": "2010-06-12",
+  "n_features": 14,
+  "features": [
+    "logon_count",
+    "after_hours_logon_count",
+    "weekend_logon_count",
+    "distinct_pcs_used",
+    "device_connect_count",
+    "after_hours_device_count",
+    "file_event_count",
+    "file_to_removable_count",
+    "sensitive_file_count",
+    "http_request_count",
+    "suspicious_site_visits",
+    "email_sent_count",
+    "external_email_count",
+    "email_attachment_mb"
+  ],
+  "n_malicious_user_days": 135,
+  "n_insiders": 22,
+  "malicious_rate": 0.0042794649083877515,
+  "scenarios": [
+    "disgruntled",
+    "exfil-removable",
+    "ip-theft-email"
+  ],
+  "split_sizes": {
+    "train": 20504,
+    "val": 4732,
+    "test": 6310
+  },
+  "raw_event_counts": {
+    "logon": 94756,
+    "device": 24016,
+    "http": 1465966,
+    "file": 165077,
+    "email": 96549
+  }
+}

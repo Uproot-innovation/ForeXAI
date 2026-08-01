@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ForeXAI — Project Phase-I Review</title>
+<style>
+  @page { size: 10in 7.5in; margin: 0; }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    color: #000;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---- slide frame ------------------------------------------------------ */
+  .slide {
+    width: 960px;
+    height: 720px;
+    padding: 26px 30px 10px;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .slide:last-child { page-break-after: auto; }
+
+  .frame {
+    flex: 1;
+    border: 2px solid #2E5F8A;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .head {
+    border-bottom: 2px solid #2E5F8A;
+    padding: 10px 18px;
+    text-align: center;
+    font-size: 33px;
+    font-weight: bold;
+    line-height: 1.15;
+    flex-shrink: 0;
+  }
+  .head.two-line { font-size: 30px; }
+  .body {
+    flex: 1;
+    padding: 22px 30px;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: Calibri, Arial, sans-serif;
+    font-size: 13px;
+    color: #7C7C7C;
+    padding: 7px 4px 0;
+    flex-shrink: 0;
+  }
+  .footer .mid { flex: 1; text-align: center; }
+
+  /* ---- generic text ----------------------------------------------------- */
+  ul { margin: 0; padding-left: 30px; }
+  li { margin-bottom: 13px; line-height: 1.32; }
+  p  { margin: 0 0 14px; line-height: 1.38; }
+  .just { text-align: justify; }
+  b, strong { font-weight: bold; }
+
+  .s28 li, .s28 p { font-size: 27px; }
+  .s24 li, .s24 p { font-size: 23.5px; }
+  .s21 li, .s21 p { font-size: 20.5px; }
+  .s19 li, .s19 p { font-size: 18.5px; }
+  .s19 li { margin-bottom: 9px; }
+  .s21 li { margin-bottom: 10px; }
+
+  .sub-head { font-size: 22px; font-weight: bold; margin: 4px 0 10px; }
+  .note { color: #C00000; font-weight: bold; font-family: Calibri, Arial, sans-serif; font-size: 15px; }
+
+  /* ---- title slide ------------------------------------------------------ */
+  .banner { border: 1px solid #9AA7B5; padding: 6px 10px 0; margin: 4px 0 14px; }
+  .banner-row { display: flex; align-items: center; gap: 14px; }
+  .seal {
+    width: 62px; height: 62px; border-radius: 50%;
+    border: 2px solid #1F5C1F;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Calibri, Arial, sans-serif; font-size: 9px; font-weight: bold;
+    color: #1F5C1F; text-align: center; line-height: 1.1;
+    flex-shrink: 0;
+  }
+  .seal.blue { border-color: #1F3D7A; color: #1F3D7A; }
+  .banner-mid { flex: 1; text-align: center; font-family: Calibri, Arial, sans-serif; }
+  .sb-name {
+    font-size: 33px; font-weight: bold; color: #C00000;
+    letter-spacing: 1.5px; line-height: 1;
+  }
+  .sb-inst { font-size: 13.5px; font-weight: bold; color: #1F3D7A; letter-spacing: 0.6px; }
+  .sb-small { font-size: 10.5px; font-weight: bold; color: #1F3D7A; }
+  .sb-rule { border-top: 2px solid #C00000; margin: 5px 0 0; }
+  .sb-url {
+    text-align: center; font-family: Calibri, Arial, sans-serif;
+    font-size: 12px; font-weight: bold; color: #444; padding: 2px 0 4px;
+    border-top: 1px solid #C9D2DA; margin-top: 4px;
+  }
+
+  .dept {
+    text-align: center; font-size: 27px; font-weight: bold;
+    line-height: 1.24; margin-bottom: 10px;
+  }
+  .phase { text-align: center; font-size: 27px; font-weight: bold; margin-bottom: 26px; }
+  .proj-title {
+    text-align: center; font-size: 25px; font-weight: bold; color: #1F4E9C;
+    line-height: 1.5; margin-bottom: 34px;
+  }
+  .people { display: flex; font-size: 22px; font-weight: bold; }
+  .people .left { flex: 1; }
+  .people .right { flex: 1; text-align: right; }
+  .people div div { line-height: 1.5; }
+
+  /* ---- literature survey table ----------------------------------------- */
+  table.lit { width: 100%; border-collapse: collapse; }
+  table.lit th, table.lit td {
+    border: 1px solid #7A9A3E;
+    padding: 6px 7px;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  table.lit th { font-weight: bold; text-align: left; font-size: 13.5px; }
+  table.lit tr.tint td { background: #EAF0DB; }
+  table.lit td.author { font-weight: bold; }
+  table.lit td.jrnl b { display: block; margin-top: 3px; }
+  col.c-auth { width: 12%; }
+  col.c-jrnl { width: 15%; }
+  col.c-titl { width: 21%; }
+  col.c-desc { width: 19%; }
+  col.c-pros { width: 15%; }
+  col.c-cons { width: 18%; }
+
+  /* ---- modules table ---------------------------------------------------- */
+  table.mod { width: 100%; border-collapse: collapse; }
+  table.mod th, table.mod td {
+    border: 1px solid #000; padding: 9px 12px; vertical-align: top;
+    font-size: 17.5px; line-height: 1.32;
+  }
+  table.mod th { font-weight: bold; text-align: left; font-size: 18.5px; }
+  table.mod td.m { font-weight: normal; width: 27%; }
+
+  /* ---- architecture diagram -------------------------------------------- */
+  .arch { display: flex; flex-direction: column; height: 100%; }
+  .arch-title {
+    text-align: center; font-family: Calibri, Arial, sans-serif;
+    font-size: 21px; font-weight: bold; color: #1F3D7A; margin-bottom: 10px;
+  }
+  .arow { display: flex; align-items: stretch; justify-content: center; gap: 6px; }
+  .abox {
+    flex: 1; border: 1.6px solid #666; border-radius: 6px;
+    padding: 7px 9px; font-family: Calibri, Arial, sans-serif;
+    display: flex; flex-direction: column; gap: 3px;
+  }
+  .abox .n { font-size: 12px; font-weight: bold; letter-spacing: 0.2px; line-height: 1.15; }
+  .abox .d { font-size: 10.5px; line-height: 1.32; color: #222; }
+  .abox .d span { display: block; }
+  .arrow-h { display: flex; align-items: center; font-size: 19px; color: #1F3D7A; font-weight: bold; }
+  .arrow-v { text-align: center; font-size: 19px; color: #1F3D7A; line-height: 1; margin: 5px 0; font-weight: bold; }
+
+  .b-blue   { background: #E8F0FB; border-color: #4A79B8; }
+  .b-green  { background: #E7F4E9; border-color: #4E9256; }
+  .b-purple { background: #F0EAF8; border-color: #7A5CA8; }
+  .b-amber  { background: #FDF2DF; border-color: #C08A2A; }
+  .b-red    { background: #FBE9E9; border-color: #B84A4A; }
+  .b-teal   { background: #E4F3F4; border-color: #3E8E96; }
+  .b-grey   { background: #F1F1EF; border-color: #8A8A85; }
+
+  .store {
+    width: 150px; flex: none; border: 1.6px solid #3B6EA8; background: #DCE9F8;
+    border-radius: 40px / 14px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    font-family: Calibri, Arial, sans-serif; font-size: 11px; font-weight: bold;
+    color: #1F3D7A; line-height: 1.28; padding: 6px;
+  }
+  .outstrip {
+    border: 1.6px solid #4E9256; background: #EAF6EC; border-radius: 6px;
+    padding: 8px 10px; font-family: Calibri, Arial, sans-serif;
+  }
+  .outstrip .n { font-size: 12px; font-weight: bold; text-align: center; margin-bottom: 6px; }
+  .outstrip .cells { display: flex; gap: 6px; }
+  .outstrip .cell {
+    flex: 1; text-align: center; font-size: 10px; line-height: 1.25;
+    border-right: 1px solid #B9D4BE; padding: 0 4px;
+  }
+  .outstrip .cell:last-child { border-right: none; }
+
+  /* ---- references ------------------------------------------------------- */
+  ul.refs { list-style: none; padding-left: 0; }
+  ul.refs li {
+    font-size: 17px; line-height: 1.3; margin-bottom: 11px;
+    padding-left: 22px; text-indent: -22px; text-align: justify;
+  }
+  ul.refs li::before { content: "● "; }
+
+  .thanks { font-size: 25px; line-height: 1.55; text-align: justify; padding: 34px 12px 0; }
+</style>
+</head>
+<body>
+
+<!-- ================================ 1 · TITLE ============================ -->
+<section class="slide">
+  <div class="frame">
+    <div class="body" style="padding: 16px 26px;">
+      <div class="banner">
+        <div class="banner-row">
+          <div class="seal">SIST<br>SEAL</div>
+          <div class="banner-mid">
+            <div class="sb-name">SATHYABAMA</div>
+            <div class="sb-inst">INSTITUTE OF SCIENCE AND TECHNOLOGY</div>
+            <div class="sb-small">(DEEMED TO BE UNIVERSITY)</div>
+            <div class="sb-small">CATEGORY – 1 UNIVERSITY BY UGC</div>
+            <div class="sb-small">Accredited with 'A++' grade by NAAC | Approved by AICTE</div>
+            <div class="sb-rule"></div>
+          </div>
+          <div class="seal blue">SIST<br>LOGO</div>
+        </div>
+        <div class="sb-url">www.sathyabama.ac.in</div>
+      </div>
+
+      <div class="dept">
+        DEPARTMENT OF COMPUTER SCIENCE AND<br>
+        ENGINEERING WITH SPECIALIZATION IN AI/BCT/CS/IoT
+      </div>
+      <div class="phase">PROJECT PHASE-I</div>
+
+      <div class="proj-title">
+        EXPLAINABLE DEEP LEARNING FOR INSIDER<br>
+        THREAT DETECTION AND FORENSIC LOG<br>
+        INVESTIGATION USING DUAL SHAP–LIME ATTRIBUTION
+      </div>
+
+      <div class="people">
+        <div class="left">
+          <div>PROJECT STUDENTS</div>
+          <div>Name1,&nbsp; 43731001</div>
+          <div>Name2, 43731020</div>
+        </div>
+        <div class="right">
+          <div>GUIDE</div>
+          <div>Dr.P.Ajitha M.E., Ph.D.,</div>
+          <div>Professor, CSE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing - CSE</span><span>1</span></div>
+</section>
+
+<!-- ================================ 2 · AGENDA =========================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">AGENDA</div>
+    <div class="body">
+      <ul class="s28">
+        <li>Abstract</li>
+        <li>Objective(s)</li>
+        <li>Literature Survey</li>
+        <li>Inferences from Literature Survey</li>
+        <li>Proposed System</li>
+        <li>References</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing - CSE</span><span>2</span></div>
+</section>
+
+<!-- ================================ 3 · ABSTRACT ========================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">ABSTRACT</div>
+    <div class="body">
+      <p class="just" style="font-size: 20.5px;">
+        Insider threats originate from users who already hold legitimate access, so perimeter
+        defences and signature-based tools rarely detect them. This project presents
+        <b>ForeXAI</b>, an explainable deep-learning framework that turns raw enterprise activity
+        logs into a defensible investigation. Logon, device, file, web and email events are
+        aggregated into <b>fourteen behavioural features per user-day</b> and classified by a
+        <b>deep neural network (128–64–32–1)</b> trained with class-weighted loss to cope with a
+        malicious rate below 0.5%. Every escalated user-day is explained twice — by <b>SHAP</b> and
+        by <b>LIME</b> — and the two attributions are compared to yield a cross-method agreement
+        score, so an analyst learns not only that an account is risky but which behaviours drove
+        the decision and whether two independent methods concur. An advisory layer converts the
+        corroborated attributions into ranked protective actions, and a forensic module emits
+        per-case evidence tables with a SHA-256 chain-of-custody digest. The result is an
+        accessible, auditable and action-oriented insider-threat console rather than an opaque
+        risk score.
+      </p>
+      <p class="note" style="margin-top: 18px;">
+        (Elaborate objective of the Work and the advantages of your proposed work
+        should be written as ABSTRACT)
+      </p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>3</span></div>
+</section>
+
+<!-- ================================ 4 · OBJECTIVES ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">OBJECTIVE(S)</div>
+    <div class="body">
+      <ul class="s21">
+        <li>Engineer an interpretable user-day behavioural feature set from heterogeneous
+            enterprise logs — logon, removable-media, file, web and email activity.</li>
+        <li>Train a class-imbalance-aware deep neural network that scores insider-threat
+            probability for every user-day and selects its own operating threshold.</li>
+        <li>Generate dual SHAP and LIME attributions for each escalated detection and quantify
+            their agreement, so the explanation itself is validated.</li>
+        <li>Translate corroborated attributions into ranked, account-specific protective actions
+            for the security operator.</li>
+        <li>Produce a court-defensible forensic report with evidence tables and SHA-256
+            chain-of-custody hashing.</li>
+      </ul>
+      <p class="note" style="margin-top: 14px;">(Four – Five lines only)</p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>4</span></div>
+</section>
+
+<!-- ================================ 5 · BASE PAPER ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">BASE PAPER DETAILS</div>
+    <div class="body">
+      <p style="font-size: 22px;"><b>Base Paper Title:</b> Behavioral Based Insider Threat
+        Detection Using Deep Learning</p>
+      <p style="font-size: 22px;"><b>Author:</b> R. Nasir, M. Afzal, R. Latif and W. Iqbal</p>
+      <p style="font-size: 22px;"><b>Year:</b> 2021</p>
+      <p style="font-size: 22px;"><b>Journal Name:</b> IEEE Access, vol. 9, pp. 143266–143274</p>
+      <p style="font-size: 22px; margin-top: 22px;"><b>Limitation addressed by this work:</b>
+        the base paper detects insider behaviour accurately but returns an unexplained score —
+        it provides no per-decision attribution, no protective-action guidance and no forensic
+        artefact.</p>
+      <p class="note" style="margin-top: 20px;">Year: 2026 or 2025<br>
+        Journal Name: (ScienceDirect / IEEE Transaction / Springer / Elsevier)</p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>5</span></div>
+</section>
+
+<!-- ============================ 6 · LIT SURVEY 1/5 ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">LITERATURE SURVEY(1/5)</div>
+    <div class="body" style="padding: 14px 18px;">
+      <table class="lit">
+        <colgroup>
+          <col class="c-auth"><col class="c-jrnl"><col class="c-titl">
+          <col class="c-desc"><col class="c-pros"><col class="c-cons">
+        </colgroup>
+        <tr>
+          <th>AUTHOR</th>
+          <th>JOURNAL NAME &amp; YEAR OF PUBLICATION</th>
+          <th>TITLE</th><th>DESCRIPTIONS</th><th>PROS</th><th>CONS</th>
+        </tr>
+        <tr class="tint">
+          <td class="author">R. Nasir et al.</td>
+          <td class="jrnl">IEEE Access <b>2021</b></td>
+          <td>Behavioral Based Insider Threat Detection Using Deep Learning</td>
+          <td>LSTM sequence model over CERT user activity sequences.</td>
+          <td>Strong detection scores; captures temporal drift in behaviour.</td>
+          <td>Black-box output; no attribution, no analyst workflow and no evidence artefact.</td>
+        </tr>
+        <tr>
+          <td class="author">S. Yuan and X. Wu</td>
+          <td class="jrnl">Computers &amp; Security (Elsevier) <b>2021</b></td>
+          <td>Deep Learning for Insider Threat Detection: Review, Challenges and Opportunities</td>
+          <td>Maps DL architectures to insider-threat tasks and datasets.</td>
+          <td>Consolidates the field; names class imbalance as the core obstacle.</td>
+          <td>Identifies the interpretability gap but proposes no explanation mechanism.</td>
+        </tr>
+        <tr class="tint">
+          <td class="author">D. C. Le and N. Zincir-Heywood</td>
+          <td class="jrnl">IEEE Trans. on Network and Service Management <b>2020</b></td>
+          <td>Analyzing Data Granularity Levels for Insider Threat Detection Using Machine Learning</td>
+          <td>Compares user-day, session and user-week aggregation for detection.</td>
+          <td>Establishes the user-day as a sound granularity for supervised detection.</td>
+          <td>Classical learners only; no deep model and no per-instance explanation.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>6</span></div>
+</section>
+
+<!-- ============================ 7 · LIT SURVEY 2/5 ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">LITERATURE SURVEY(2/5)</div>
+    <div class="body" style="padding: 14px 18px;">
+      <table class="lit">
+        <colgroup>
+          <col class="c-auth"><col class="c-jrnl"><col class="c-titl">
+          <col class="c-desc"><col class="c-pros"><col class="c-cons">
+        </colgroup>
+        <tr>
+          <th>AUTHOR</th>
+          <th>JOURNAL NAME &amp; YEAR OF PUBLICATION</th>
+          <th>TITLE</th><th>DESCRIPTIONS</th><th>PROS</th><th>CONS</th>
+        </tr>
+        <tr class="tint">
+          <td class="author">F. Liu et al.</td>
+          <td class="jrnl">ACM SIGSAC Conf. on Computer and Communications Security <b>2019</b></td>
+          <td>Log2vec: A Heterogeneous Graph Embedding Based Approach for Detecting Cyber Threats within Enterprise</td>
+          <td>Builds a heterogeneous graph of log entries and embeds it for clustering.</td>
+          <td>Captures relationships between users, hosts and operations.</td>
+          <td>Embeddings are not human-readable; costly graph construction per window.</td>
+        </tr>
+        <tr>
+          <td class="author">A. Tuor et al.</td>
+          <td class="jrnl">AAAI Workshop on Artificial Intelligence for Cyber Security <b>2017</b></td>
+          <td>Deep Learning for Unsupervised Insider Threat Detection in Structured Cybersecurity Data Streams</td>
+          <td>Per-user online DNN/RNN anomaly models over streaming log features.</td>
+          <td>Unsupervised and online; decomposes anomaly by feature.</td>
+          <td>Attribution limited to reconstruction error; no cross-method validation.</td>
+        </tr>
+        <tr class="tint">
+          <td class="author">F. Yuan et al.</td>
+          <td class="jrnl">International Conference on Computational Science <b>2018</b></td>
+          <td>Insider Threat Detection with Deep Neural Network</td>
+          <td>LSTM-CNN hybrid learning user behaviour sequences from CERT.</td>
+          <td>Learns temporal context automatically; no hand-tuned rules.</td>
+          <td>Fully opaque; high training cost; no operational triage output.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>7</span></div>
+</section>
+
+<!-- ============================ 8 · LIT SURVEY 3/5 ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">LITERATURE SURVEY(3/5)</div>
+    <div class="body" style="padding: 14px 18px;">
+      <table class="lit">
+        <colgroup>
+          <col class="c-auth"><col class="c-jrnl"><col class="c-titl">
+          <col class="c-desc"><col class="c-pros"><col class="c-cons">
+        </colgroup>
+        <tr>
+          <th>AUTHOR</th>
+          <th>JOURNAL NAME &amp; YEAR OF PUBLICATION</th>
+          <th>TITLE</th><th>DESCRIPTIONS</th><th>PROS</th><th>CONS</th>
+        </tr>
+        <tr class="tint">
+          <td class="author">T. Al-Shehari and R. A. Alsowail</td>
+          <td class="jrnl">Entropy (MDPI) <b>2021</b></td>
+          <td>An Insider Data Leakage Detection Using One-Hot Encoding, Synthetic Minority Oversampling and Machine Learning Techniques</td>
+          <td>SMOTE oversampling plus classical classifiers on CERT-derived features.</td>
+          <td>Confronts extreme class imbalance directly and reports the effect.</td>
+          <td>Synthetic oversampling inflates reported scores; no deep model, no attribution.</td>
+        </tr>
+        <tr>
+          <td class="author">M. N. Al-Mhiqani et al.</td>
+          <td class="jrnl">Applied Sciences (MDPI) <b>2020</b></td>
+          <td>A Review of Insider Threat Detection: Classification, Machine Learning Techniques, Datasets, Open Challenges and Recommendations</td>
+          <td>Taxonomy of insider types, techniques, datasets and evaluation practice.</td>
+          <td>Comprehensive; exposes dataset and reproducibility gaps in the field.</td>
+          <td>Survey only; no implementation and no treatment of explainability.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>8</span></div>
+</section>
+
+<!-- ============================ 9 · LIT SURVEY 4/5 ======================= -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">LITERATURE SURVEY(4/5)</div>
+    <div class="body" style="padding: 14px 18px;">
+      <table class="lit">
+        <colgroup>
+          <col class="c-auth"><col class="c-jrnl"><col class="c-titl">
+          <col class="c-desc"><col class="c-pros"><col class="c-cons">
+        </colgroup>
+        <tr>
+          <th>AUTHOR</th>
+          <th>JOURNAL NAME &amp; YEAR OF PUBLICATION</th>
+          <th>TITLE</th><th>DESCRIPTIONS</th><th>PROS</th><th>CONS</th>
+        </tr>
+        <tr class="tint">
+          <td class="author">S. M. Lundberg and S. I. Lee</td>
+          <td class="jrnl">Advances in Neural Information Processing Systems <b>2017</b></td>
+          <td>A Unified Approach to Interpreting Model Predictions</td>
+          <td>SHAP — Shapley-value attribution unifying earlier explanation methods.</td>
+          <td>Additive, locally accurate and theoretically grounded; model-agnostic.</td>
+          <td>Kernel SHAP is sampling-heavy; never evaluated on insider-threat logs.</td>
+        </tr>
+        <tr>
+          <td class="author">M. T. Ribeiro, S. Singh and C. Guestrin</td>
+          <td class="jrnl">ACM SIGKDD Int. Conf. on Knowledge Discovery and Data Mining <b>2016</b></td>
+          <td>"Why Should I Trust You?": Explaining the Predictions of Any Classifier</td>
+          <td>LIME — fits an interpretable linear surrogate in the neighbourhood of an instance.</td>
+          <td>Fast, model-agnostic, produces human-readable local rules.</td>
+          <td>Explanations vary with the sampled neighbourhood; used in isolation, unverified.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>9</span></div>
+</section>
+
+<!-- ============================ 10 · LIT SURVEY 5/5 ====================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">LITERATURE SURVEY(5/5)</div>
+    <div class="body" style="padding: 14px 18px;">
+      <table class="lit">
+        <colgroup>
+          <col class="c-auth"><col class="c-jrnl"><col class="c-titl">
+          <col class="c-desc"><col class="c-pros"><col class="c-cons">
+        </colgroup>
+        <tr>
+          <th>AUTHOR</th>
+          <th>JOURNAL NAME &amp; YEAR OF PUBLICATION</th>
+          <th>TITLE</th><th>DESCRIPTIONS</th><th>PROS</th><th>CONS</th>
+        </tr>
+        <tr class="tint">
+          <td class="author">A. B. Arrieta et al.</td>
+          <td class="jrnl">Information Fusion (Elsevier) <b>2020</b></td>
+          <td>Explainable Artificial Intelligence (XAI): Concepts, Taxonomies, Opportunities and Challenges toward Responsible AI</td>
+          <td>Consolidates XAI terminology, method families and responsible-AI requirements.</td>
+          <td>Defines fidelity, transparency and accountability criteria for deployed models.</td>
+          <td>Domain-independent; offers no security workflow or evidentiary standard.</td>
+        </tr>
+        <tr>
+          <td class="author">J. Glasser and B. Lindauer</td>
+          <td class="jrnl">IEEE Security and Privacy Workshops <b>2013</b></td>
+          <td>Bridging the Gap: A Pragmatic Approach to Generating Insider Threat Data</td>
+          <td>Generates the CERT insider-threat corpus with labelled malicious scenarios.</td>
+          <td>Provides reproducible ground truth and realistic scenario coverage.</td>
+          <td>Synthetic population; supplies data only, with no detection or explanation method.</td>
+        </tr>
+      </table>
+      <p class="note" style="margin-top: 14px;">*Note: Literature should be cited in References</p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>10</span></div>
+</section>
+
+<!-- ============================== 11 · INFERENCES ======================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head two-line">INFERENCES FROM LITERATURE<br>SURVEY</div>
+    <div class="body">
+      <ul class="s21">
+        <li>Deep architectures — LSTM, CNN and graph embeddings — clearly outperform classical
+            classifiers on CERT-derived insider-threat data.</li>
+        <li>Extreme class imbalance (below 1% malicious user-days) is the recurring bottleneck,
+            and is usually handled by resampling rather than cost-sensitive training.</li>
+        <li>Results are reported almost entirely as accuracy figures; the analyst is never told
+            <i>which</i> behaviours caused a specific escalation.</li>
+        <li>SHAP and LIME are mature and model-agnostic, yet they are applied in isolation and
+            their disagreement is never measured or reported.</li>
+        <li>No surveyed system converts a detection into a concrete protective action or into
+            evidence able to withstand forensic scrutiny.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>11</span></div>
+</section>
+
+<!-- ========================= 12 · PROPOSED SYSTEM 1/4 ==================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">PROPOSED SYSTEM (1/4)</div>
+    <div class="body" style="padding: 16px 28px;">
+      <ul class="s19">
+        <li>Aggregates raw logon, removable-media, file, HTTP and email events into fourteen
+            interpretable behavioural features per user-day, applying business-hours,
+            sensitive-extension and suspicious-domain rules at extraction time.</li>
+        <li>Classifies each user-day with a deep neural network (128–64–32–1, BatchNorm and
+            dropout) trained on a positive-weighted BCE loss with early stopping on validation
+            ROC-AUC, so a sub-0.5% malicious rate does not collapse into the majority class.</li>
+        <li>Selects the operating threshold from an F-beta sweep on validation data, assigns a
+            risk band to every score and rolls the days up into a per-account triage tier.</li>
+        <li>Explains every escalated user-day twice — Kernel SHAP for additive attribution and
+            LIME for a local linear surrogate — then scores their agreement by top-k overlap,
+            sign agreement and rank correlation.</li>
+      </ul>
+
+      <div class="sub-head">Advantages of Proposed System</div>
+      <ul class="s19">
+        <li>Explains every decision instead of reporting accuracy alone.</li>
+        <li>Cross-validates the explanation itself using two independent methods.</li>
+        <li>Converts a detection into a specific, auditable protective action.</li>
+        <li>Emits court-defensible evidence with SHA-256 chain of custody.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing - CSE</span><span>12</span></div>
+</section>
+
+<!-- ========================= 13 · PROPOSED SYSTEM 2/4 ==================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">PROPOSED SYSTEM(2/4)</div>
+    <div class="body" style="padding: 12px 16px;">
+      <div class="arch">
+        <div class="arch-title">PROPOSED SYSTEM ARCHITECTURE</div>
+
+        <div class="arow">
+          <div class="abox b-blue">
+            <span class="n">1. LOG ACQUISITION</span>
+            <span class="d">CERT r4.2 / enterprise audit logs: logon, device, file, http, email.</span>
+          </div>
+          <div class="arrow-h">➜</div>
+          <div class="abox b-green">
+            <span class="n">2. FEATURE ENGINEERING</span>
+            <span class="d">User-day aggregation into 14 behavioural features; business-hours, sensitive-extension and suspicious-domain rules; scaling and stratified split.</span>
+          </div>
+          <div class="arrow-h">➜</div>
+          <div class="abox b-purple">
+            <span class="n">3. DEEP NEURAL NETWORK</span>
+            <span class="d">128–64–32–1 with BatchNorm and dropout; positive-weighted BCE; early stopping on validation ROC-AUC.</span>
+          </div>
+          <div class="arrow-h">➜</div>
+          <div class="abox b-amber">
+            <span class="n">4. SCORING &amp; TRIAGE</span>
+            <span class="d">Threat probability per user-day; F-beta threshold; risk banding and per-account triage tier.</span>
+          </div>
+        </div>
+
+        <div class="arrow-v">▼</div>
+
+        <div class="arow" style="align-items: center;">
+          <div class="abox b-red">
+            <span class="n">5. SHAP ATTRIBUTION</span>
+            <span class="d">Kernel SHAP against a k-means background set; additive contribution per feature with an additivity check.</span>
+          </div>
+          <div class="arrow-h">◄</div>
+          <div class="store">USER-DAY<br>FEATURE STORE<br>+ TRAINED MODEL</div>
+          <div class="arrow-h">►</div>
+          <div class="abox b-teal">
+            <span class="n">6. LIME ATTRIBUTION</span>
+            <span class="d">Local linear surrogate over perturbed neighbours; readable conditions and local R².</span>
+          </div>
+        </div>
+
+        <div class="arrow-v">▼</div>
+
+        <div class="arow">
+          <div class="abox b-grey">
+            <span class="n">7. CROSS-METHOD AGREEMENT &amp; DRIVER RANKING</span>
+            <span class="d">Top-k overlap, sign agreement and rank correlation between SHAP and LIME → corroborated drivers, agreement verdict and a natural-language narrative.</span>
+          </div>
+        </div>
+
+        <div class="arrow-v">▼</div>
+
+        <div class="arow">
+          <div class="abox b-blue">
+            <span class="n">8. ADVISORY ENGINE</span>
+            <span class="d">Compares drivers with the population baseline and maps each corroborated signal to ranked protective actions — email DLP, removable-media block, credential reset, off-hours restriction, web filtering.</span>
+          </div>
+          <div class="arrow-h">➜</div>
+          <div class="abox b-amber">
+            <span class="n">9. FORENSIC REPORT</span>
+            <span class="d">Case file with evidence table, verdict statement and SHA-256 chain-of-custody digest.</span>
+          </div>
+        </div>
+
+        <div class="arrow-v">▼</div>
+
+        <div class="outstrip">
+          <div class="n">10. FINAL OUTPUT TO THE SECURITY ANALYST</div>
+          <div class="cells">
+            <div class="cell">Account status<br>and risk band</div>
+            <div class="cell">Flagged days<br>and threat score</div>
+            <div class="cell">Driver features<br>(SHAP + LIME)</div>
+            <div class="cell">Ranked protective<br>actions</div>
+            <div class="cell">Forensic case file<br>and history</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>13</span></div>
+</section>
+
+<!-- ========================= 14 · PROPOSED SYSTEM 3/4 ==================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">PROPOSED SYSTEM(3/4)</div>
+    <div class="body" style="padding: 18px 26px;">
+      <table class="mod">
+        <tr><th style="width: 27%;">Modules</th><th>Activities</th></tr>
+        <tr>
+          <td class="m">Requirement Analysis</td>
+          <td>Study the CERT insider-threat scenarios, fix the user-day schema and define the
+              detection and explainability objectives.</td>
+        </tr>
+        <tr>
+          <td class="m">Data Preparation</td>
+          <td>Parse the five log families, aggregate 14 behavioural features per user-day, attach
+              ground-truth labels and split the data stratified.</td>
+        </tr>
+        <tr>
+          <td class="m">Model Development</td>
+          <td>Train and tune the class-weighted deep neural network; select the operating
+              threshold from a validation F-beta sweep.</td>
+        </tr>
+        <tr>
+          <td class="m">Explainability Integration</td>
+          <td>Compute SHAP and LIME attributions for every escalated instance and quantify their
+              cross-method agreement.</td>
+        </tr>
+        <tr>
+          <td class="m">Advisory &amp; Reporting</td>
+          <td>Map corroborated signals to ranked protective actions and generate forensic case
+              files with chain-of-custody hashing.</td>
+        </tr>
+        <tr>
+          <td class="m">Testing &amp; Deployment</td>
+          <td>Validate ROC-AUC, PR-AUC and explanation stability, then deploy the FastAPI service
+              with the React operator console.</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>14</span></div>
+</section>
+
+<!-- ==================== 15 · PROPOSED SYSTEM-ALGORITHM 4/4 =============== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">PROPOSED SYSTEM-Algorithm(4/4)</div>
+    <div class="body" style="padding: 18px 30px;">
+      <ul class="s19">
+        <li>User-Day Behavioural Feature Aggregation (14 features across five log families)</li>
+        <li>Standardisation and Stratified Train / Validation / Test Partitioning</li>
+        <li>Class-Weighted Deep Neural Network (128–64–32–1) with BatchNorm, Dropout and Early Stopping</li>
+        <li>F-beta Threshold Optimisation and Risk-Band Assignment</li>
+        <li>Kernel SHAP — Additive Feature Attribution with Additivity Check</li>
+        <li>LIME — Local Linear Surrogate Attribution</li>
+        <li>Cross-Method Agreement Scoring (top-k overlap, sign agreement, rank correlation)</li>
+        <li>Baseline-Deviation Signal Ranking and Protective-Action Mapping</li>
+        <li>Forensic Report Generation with SHA-256 Chain of Custody</li>
+      </ul>
+      <p class="note" style="margin-top: 12px;">*Please mention the <i>specific algorithm or
+        method</i> used in the proposed work to overcome the limitations identified in the
+        existing work.</p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>15</span></div>
+</section>
+
+<!-- ============================== 16 · REFERENCES ======================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">REFERENCES</div>
+    <div class="body" style="padding: 18px 26px;">
+      <ul class="refs">
+        <li>Al-Mhiqani, M. N., Ahmad, R., Zainal Abidin, Z., Yassin, W., Hassan, A.,
+            Abdulkareem, K. H., Ali, N. S., &amp; Yunos, Z. (2020). A review of insider threat
+            detection: Classification, machine learning techniques, datasets, open challenges and
+            recommendations. <i>Applied Sciences</i>, 10(15), 5208.</li>
+        <li>Al-Shehari, T., &amp; Alsowail, R. A. (2021). An insider data leakage detection using
+            one-hot encoding, synthetic minority oversampling and machine learning techniques.
+            <i>Entropy</i>, 23(10), 1258.</li>
+        <li>Arrieta, A. B., Díaz-Rodríguez, N., Del Ser, J., Bennetot, A., Tabik, S., Barbado, A.,
+            … &amp; Herrera, F. (2020). Explainable Artificial Intelligence (XAI): Concepts,
+            taxonomies, opportunities and challenges toward responsible AI.
+            <i>Information Fusion</i>, 58, 82–115.</li>
+        <li>Glasser, J., &amp; Lindauer, B. (2013). Bridging the gap: A pragmatic approach to
+            generating insider threat data. <i>IEEE Security and Privacy Workshops</i>, 98–104.</li>
+        <li>Le, D. C., &amp; Zincir-Heywood, N. (2020). Analyzing data granularity levels for
+            insider threat detection using machine learning. <i>IEEE Transactions on Network and
+            Service Management</i>, 17(1), 30–44.</li>
+        <li>Liu, F., Wen, Y., Zhang, D., Jiang, X., Xing, X., &amp; Meng, D. (2019). Log2vec: A
+            heterogeneous graph embedding based approach for detecting cyber threats within
+            enterprise. <i>ACM SIGSAC Conference on Computer and Communications Security</i>,
+            1777–1794.</li>
+        <li>Lundberg, S. M., &amp; Lee, S. I. (2017). A unified approach to interpreting model
+            predictions. <i>Advances in Neural Information Processing Systems</i>, 30, 4765–4774.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>16</span></div>
+</section>
+
+<!-- ========================= 17 · REFERENCES (cont.) ===================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">&nbsp;</div>
+    <div class="body" style="padding: 18px 26px;">
+      <ul class="refs">
+        <li>Nasir, R., Afzal, M., Latif, R., &amp; Iqbal, W. (2021). Behavioral based insider
+            threat detection using deep learning. <i>IEEE Access</i>, 9, 143266–143274.</li>
+        <li>Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). "Why should I trust you?":
+            Explaining the predictions of any classifier. <i>ACM SIGKDD International Conference
+            on Knowledge Discovery and Data Mining</i>, 1135–1144.</li>
+        <li>Tuor, A., Kaplan, S., Hutchinson, B., Nichols, N., &amp; Robinson, S. (2017). Deep
+            learning for unsupervised insider threat detection in structured cybersecurity data
+            streams. <i>AAAI Workshop on Artificial Intelligence for Cyber Security</i>.</li>
+        <li>Yuan, F., Cao, Y., Shang, Y., Liu, Y., Tan, J., &amp; Fang, B. (2018). Insider threat
+            detection with deep neural network. <i>International Conference on Computational
+            Science</i>, 43–54.</li>
+        <li>Yuan, S., &amp; Wu, X. (2021). Deep learning for insider threat detection: Review,
+            challenges and opportunities. <i>Computers &amp; Security</i>, 104, 102221.</li>
+      </ul>
+      <p class="note" style="margin-top: 26px;">NOTE: All references must be arranged in
+        Alphabetical Order (Author Name). Minimum 12 references.<br>
+        DO NOT give Website references.</p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>17</span></div>
+</section>
+
+<!-- =============================== 18 · THANK YOU ======================== -->
+<section class="slide">
+  <div class="frame">
+    <div class="head">THANK YOU</div>
+    <div class="body">
+      <p class="thanks">
+        We thank God, Our Department, Guide, Panel Members, Supportive Professors, and all
+        Technical and non Technical staff who helped us in our Project.
+      </p>
+    </div>
+  </div>
+  <div class="footer"><span>01 August 2026</span><span class="mid">School of Computing</span><span>18</span></div>
+</section>
+
+</body>
+</html>
