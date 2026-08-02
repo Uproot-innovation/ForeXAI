@@ -1,0 +1,10 @@
+{
+  "name": "forexai",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ForeXAI — one `npm install` sets up both the frontend and the backend (Python venv included).",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
+}

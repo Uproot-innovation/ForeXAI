@@ -1,0 +1,20 @@
+# ForeXAI backend — Python dependencies.
+#
+# Installed automatically by `npm install` (root or backend/) into a project-local
+# virtual environment at backend/.venv — see backend/scripts/setup-env.js.
+#
+# CPU-only PyTorch wheels: avoids pulling a multi-GB CUDA build on machines
+# without an NVIDIA GPU. Safe on Windows, Linux and macOS.
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+fastapi==0.141.1
+uvicorn[standard]==0.46.0
+pydantic==2.12.5
+torch==2.13.0
+scikit-learn==1.8.0
+shap==0.52.0
+lime==0.2.0.1
+pandas==3.0.3
+numpy==2.4.4
+matplotlib==3.10.8
+joblib==1.5.3
