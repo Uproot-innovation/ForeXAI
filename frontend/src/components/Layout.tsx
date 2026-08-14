@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
-  Bell, FileText, LayoutDashboard, Menu, Moon, ScanSearch, ShieldAlert,
+  Bell, FileText, LayoutDashboard, Menu, Moon, Radio, ScanSearch, ShieldAlert,
   ShieldCheck, Sun, X,
 } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
@@ -12,6 +12,7 @@ import type { Alert } from '../lib/types'
 
 const NAV = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard', end: true, sub: 'At a glance' },
+  { to: '/live', icon: Radio, label: 'Live', sub: 'Real-time device test' },
   { to: '/detection', icon: ScanSearch, label: 'Detection', badge: 'alerts',
     sub: 'Accounts and status' },
   { to: '/user-risk', icon: ShieldAlert, label: 'User Risk', badge: 'todo',
@@ -21,6 +22,7 @@ const NAV = [
 
 const TITLES: Record<string, string> = {
   '/': 'Dashboard',
+  '/live': 'Live',
   '/detection': 'Detection',
   '/user-risk': 'User Risk',
   '/report': 'Report',

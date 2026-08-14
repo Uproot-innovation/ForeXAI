@@ -31,7 +31,9 @@ That's it — open **http://localhost:5173**.
   model exists yet in `backend/artifacts/`, it automatically runs the full pipeline
   (`python -m forexai.main`) to train the model and generate every artifact the UI needs —
   this can take a few minutes. On every run after that, artifacts already exist, so it skips
-  straight to starting the API (`uvicorn forexai.api:app --reload --port 8000`).
+  straight to starting the API (`uvicorn forexai.api:app --reload --port 8000 --host 0.0.0.0`).
+  It binds `0.0.0.0`, not just `127.0.0.1`, so other devices on your network — e.g. a phone —
+  can reach it too; see "Go live" below.
 
 ### Re-training the model manually
 
@@ -47,9 +49,73 @@ cd backend
 
 Or delete `backend/artifacts/model.pt` and run `npm run dev` again — it will retrain automatically.
 
+## Go live — test with a real device
+
+Everything above scores the CERT/synthetic dataset. The **Live** tab in the app instead
+scores real activity from devices you actually connect, in real time, through the same
+trained model — proof the whole pipeline works end to end, not just on canned data. The
+architecture supports any number of devices; this walkthrough connects two of your own to
+show it.
+
+1. Start the backend and frontend as usual (`npm run dev` in each). The backend now listens
+   on `0.0.0.0:8000`, i.e. your whole local network, not just this PC.
+2. **Desktop** — in a third terminal:
+   ```bash
+   cd backend
+   .venv\Scripts\python live_agent\agent.py   # Windows
+   ```
+   It reports, in real time: session/logon activity, USB and other removable-drive connects,
+   file activity in Desktop/Documents/Downloads (plus anything written to a connected drive),
+   and browser history (Chrome and/or Edge, whichever you have) — all 11 non-email signals the
+   model was trained on. It's pure standard library, so this one file can be copied to any
+   other Windows machine and run there too, with no `pip install`. Stop it with Ctrl+C any time.
+   The startup banner prints exactly which folders/browsers it found on your machine.
+
+   **Email (optional, off by default).** To also report outbound-mail signals from a Gmail
+   account:
+   1. Turn on [2-Step Verification](https://myaccount.google.com/security) on that account if
+      it isn't already (required for the next step).
+   2. Create a [Gmail App Password](https://myaccount.google.com/apppasswords) — a 16-character
+      code scoped to this one use, separate from your real password and revocable any time.
+   3. Create `backend/live_agent/email_config.json` (never committed — it's git-ignored)
+      containing:
+      ```json
+      { "email": "you@gmail.com", "app_password": "xxxx xxxx xxxx xxxx" }
+      ```
+   4. Restart the agent — the startup banner will show `email: ON`. It polls the Sent folder
+      over IMAP every 60s, reading headers and size only (never marks mail as read, never
+      downloads message bodies). "External" means "different domain than your own address" —
+      there's no real corporate domain to compare against on a personal inbox, so this is the
+      closest honest equivalent. Gmail may send a "new sign-in" security alert the first time;
+      that's expected, just confirm it was you.
+3. **Phone** — find this PC's LAN IP (`ipconfig`, the IPv4 address on your active adapter),
+   then on a phone connected to the **same Wi-Fi**, open:
+   ```
+   http://<this-PC-LAN-IP>:8000/live/checkin
+   ```
+   and tap **Check in**. This is a second live device, reporting a real presence heartbeat —
+   the point isn't the phone's telemetry, it's proving more than one device can connect.
+4. Open the **Live** tab in the app (`http://localhost:5173/live`) and watch both devices
+   score in real time, including on-demand SHAP/LIME explanations for either one.
+
+Windows may prompt to allow Python through the firewall the first time a phone connects —
+allow it on **Private networks**. This deliberately exposes the dev API on your local network
+with no authentication while it's running; that's fine for a LAN demo, but don't leave
+`npm run dev` running on an untrusted network.
+
+**What the desktop agent actually reads**, in full: idle-time (to infer session activity —
+not keystrokes or window content), which drive letters are attached, file *names* and
+modification times (not contents) in Desktop/Documents/Downloads and any drive connected while
+it runs, browser history *URLs and visit times* (not page content) from Chrome/Edge's local
+history file, and — only if you complete the optional setup above — your Gmail Sent folder's
+headers and message sizes (not body content). Everything stays on your PC and goes only to
+your own backend; nothing is uploaded anywhere else. Stopping the agent (Ctrl+C) stops all of
+it immediately.
+
 ## Project layout
 
 ```
-frontend/   React 19 + TypeScript console (Dashboard, Detection, User Risk, Report)
-backend/    FastAPI + PyTorch pipeline (data → model → SHAP/LIME → forensic report)
+frontend/     React 19 + TypeScript console (Dashboard, Live, Detection, User Risk, Report)
+backend/      FastAPI + PyTorch pipeline (data → model → SHAP/LIME → forensic report)
+live_agent/   Standalone desktop agent for the Live tab (backend/live_agent/agent.py)
 ```

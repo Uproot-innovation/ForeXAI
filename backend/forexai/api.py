@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field
 
 from . import advisory
 from . import config as C
+from . import live
 from . import main as pipeline_mod
 from .data_preprocessing import has_real_cert
 from .explainability import ForensicExplainer
@@ -729,6 +730,82 @@ def plot(name: str) -> FileResponse:
     if not path.exists():
         raise HTTPException(status_code=409, detail=f"Plot '{name}' not rendered yet.")
     return FileResponse(path, media_type="image/png")
+
+
+# --------------------------------------------------------------------------- #
+# Live device telemetry — real desktop/phone agents, not the offline dataset
+# --------------------------------------------------------------------------- #
+class LiveIngestRequest(BaseModel):
+    """A real device's own 14-feature snapshot for 'today so far'."""
+    device_id: str = Field(..., min_length=1, max_length=128)
+    device_name: str = Field(..., min_length=1, max_length=128)
+    kind: str = Field("desktop", pattern="^(desktop|phone|other)$")
+    #: Partial by design — see `live.ingest`. Any of the 14 missing default to 0.
+    features: dict[str, float] = Field(default_factory=dict)
+
+
+@app.post("/api/live/ingest")
+def live_ingest(req: LiveIngestRequest) -> dict:
+    """Score one real device's current snapshot and update its registry entry."""
+    model, scaler = get_live_model()
+    return live.ingest(req.device_id, req.device_name, req.kind, req.features, model, scaler)
+
+
+@app.get("/api/live/devices")
+def live_devices() -> dict:
+    """Every device that has ever checked in, most recently active first."""
+    return {"devices": live.list_devices()}
+
+
+@app.get("/api/live/devices/{device_id}")
+def live_device_detail(device_id: str) -> dict:
+    """One device's full detail, including its scored history."""
+    device = live.get_device(device_id)
+    if device is None:
+        raise HTTPException(status_code=404, detail=f"Unknown device {device_id}")
+    return device
+
+
+@app.post("/api/live/devices/{device_id}/explain")
+def live_device_explain(device_id: str) -> dict:
+    """Fresh dual SHAP/LIME explanation for a device's current snapshot."""
+    device = live.get_device(device_id)
+    if device is None:
+        raise HTTPException(status_code=404, detail=f"Unknown device {device_id}")
+
+    raw_row = device["features"]
+    x_raw = np.array([raw_row[f] for f in C.FEATURES], dtype=float)
+    _model, scaler = get_live_model()
+    ex = get_live_explainer()
+    out = ex.explain(scaler.transform(x_raw.reshape(1, -1))[0], raw_row, x_raw=x_raw)
+
+    out.update({
+        "device_id": device_id,
+        "device_name": device["device_name"],
+        "risk_band": pipeline_mod.risk_band(out["prediction"]),
+    })
+    return out
+
+
+@app.delete("/api/live/devices/{device_id}")
+def live_device_forget(device_id: str) -> dict:
+    """Remove a device from the registry (demo hygiene)."""
+    return {"device_id": device_id, "forgotten": live.forget_device(device_id)}
+
+
+@app.get("/api/live/baseline")
+def live_baseline() -> dict:
+    """Population feature means from the trained dataset — 'this device vs baseline'."""
+    data = _advisory()
+    return {"population_mean": data["population_mean"], "threshold": data["threshold"]}
+
+
+@app.get("/live/checkin")
+def live_checkin_page() -> FileResponse:
+    """Self-contained phone check-in page — a second live device, on request."""
+    if not C.CHECKIN_HTML_PATH.exists():
+        raise HTTPException(status_code=404, detail="Check-in page not installed.")
+    return FileResponse(C.CHECKIN_HTML_PATH, media_type="text/html")
 
 
 @app.get("/")

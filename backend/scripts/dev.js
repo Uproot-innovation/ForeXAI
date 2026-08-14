@@ -28,10 +28,13 @@ function ensureModel() {
 }
 
 function startServer() {
+  // Bound to 0.0.0.0 (not just 127.0.0.1) so a phone on the same Wi-Fi can
+  // reach /live/checkin — see README.md "Go live" for the LAN-IP walkthrough.
   console.log('[forexai] Starting the API at http://127.0.0.1:8000 (auto-reload on) ...')
+  console.log('[forexai] Also reachable from other devices on this network at http://<this-PC-LAN-IP>:8000')
   const server = spawn(
     VENV_PYTHON,
-    ['-m', 'uvicorn', 'forexai.api:app', '--reload', '--port', '8000'],
+    ['-m', 'uvicorn', 'forexai.api:app', '--reload', '--port', '8000', '--host', '0.0.0.0'],
     { stdio: 'inherit', cwd: BACKEND_DIR },
   )
 

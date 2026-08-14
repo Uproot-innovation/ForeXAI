@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type {
-  AlertFeed, ForensicReport, Health, History, RosterPage, Status, Summary, UserRisk,
+  AlertFeed, FeaturesResponse, ForensicReport, Health, History, LiveBaseline, LiveDeviceDetail,
+  LiveDevicesResponse, LiveExplainResponse, RosterPage, Status, Summary, UserRisk,
 } from './types'
 
 /** Thrown for any non-2xx response; `status` lets callers detect "not run yet". */
@@ -48,6 +49,7 @@ export const api = {
   history: (limit = 300) => request<History>(`/api/history?limit=${limit}`),
   report: () => request<ForensicReport>('/api/report'),
   risk: (user: string) => request<UserRisk>(`/api/risk/${encodeURIComponent(user)}`),
+  features: () => request<FeaturesResponse>('/api/features'),
 
   roster: (q: { q?: string; status?: Status | ''; limit?: number } = {}) => {
     const p = new URLSearchParams()
@@ -67,6 +69,15 @@ export const api = {
   resetProtections: () => post<{ reset: boolean }>('/api/protections/reset'),
 
   reportDownloadUrl: '/api/report/download',
+
+  /* Live device telemetry — real desktop/phone agents reporting in real time. */
+  liveDevices: () => request<LiveDevicesResponse>('/api/live/devices'),
+  liveDevice: (id: string) => request<LiveDeviceDetail>(`/api/live/devices/${encodeURIComponent(id)}`),
+  liveExplain: (id: string) =>
+    post<LiveExplainResponse>(`/api/live/devices/${encodeURIComponent(id)}/explain`),
+  liveForget: (id: string) => request<{ device_id: string; forgotten: boolean }>(
+    `/api/live/devices/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+  liveBaseline: () => request<LiveBaseline>('/api/live/baseline'),
 }
 
 /* -------------------------------------------------------------------------- */

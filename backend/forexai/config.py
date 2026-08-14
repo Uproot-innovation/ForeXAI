@@ -18,6 +18,7 @@ RAW_DIR = DATA_DIR / "raw"          # drop real CERT csvs here
 ANSWERS_DIR = DATA_DIR / "answers"  # CERT ground-truth answer files
 ARTIFACTS_DIR = BACKEND_DIR / "artifacts"
 PLOTS_DIR = ARTIFACTS_DIR / "plots"
+STATIC_DIR = BACKEND_DIR / "forexai" / "static"     # served files, e.g. the phone check-in page
 
 for _d in (RAW_DIR, ANSWERS_DIR, ARTIFACTS_DIR, PLOTS_DIR):
     _d.mkdir(parents=True, exist_ok=True)
@@ -34,6 +35,7 @@ DETECTIONS_PATH = ARTIFACTS_DIR / "detections.json"
 EXPLANATIONS_PATH = ARTIFACTS_DIR / "explanations.json"
 FORENSIC_REPORT_PATH = ARTIFACTS_DIR / "forensic_report.json"
 STATUS_PATH = ARTIFACTS_DIR / "pipeline_status.json"
+CHECKIN_HTML_PATH = STATIC_DIR / "checkin.html"     # phone check-in page, served at /live/checkin
 
 SHAP_SUMMARY_PLOT = PLOTS_DIR / "shap_summary.png"
 ROC_PLOT = PLOTS_DIR / "roc_curve.png"

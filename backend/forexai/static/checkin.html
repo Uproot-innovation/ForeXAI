@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ForeXAI — Device check-in</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --page: #f4f5f7;
+    --surface: #ffffff;
+    --border: #e2e4ea;
+    --text: #14161a;
+    --muted: #6b7280;
+    --accent: #4f6df5;
+    --accent-ink: #ffffff;
+    --good: #16a34a;    --good-bg: #16a34a1a;
+    --medium: #d97706;  --medium-bg: #d977061a;
+    --high: #ea580c;    --high-bg: #ea580c1a;
+    --critical: #dc2626; --critical-bg: #dc26261a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0e1014;
+      --surface: #191c22;
+      --border: #2a2e37;
+      --text: #edeff2;
+      --muted: #98a0ac;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; background: var(--page); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    display: flex; flex-direction: column; align-items: center;
+    padding: max(28px, env(safe-area-inset-top)) 18px 40px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 4px; text-align: center; }
+  .mark { font-size: 30px; line-height: 1; }
+  h1 { font-size: 17px; margin: 2px 0 0; font-weight: 700; letter-spacing: -0.01em; }
+  .tag { color: var(--muted); font-size: 13px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px; display: flex; flex-direction: column; gap: 12px;
+  }
+  label { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  input[type="text"] {
+    width: 100%; font-size: 16px; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--page); color: var(--text);
+  }
+  .id-line { font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  button.checkin {
+    appearance: none; border: none; border-radius: 14px; background: var(--accent); color: var(--accent-ink);
+    font-size: 17px; font-weight: 700; padding: 18px; width: 100%; cursor: pointer;
+    box-shadow: 0 6px 18px -6px rgba(79,109,245,0.55);
+  }
+  button.checkin:active { transform: scale(0.98); }
+  button.checkin:disabled { opacity: 0.6; cursor: default; }
+  .toggle-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    font-size: 13.5px; color: var(--muted); padding-top: 2px;
+  }
+  .toggle-row span.label { color: var(--text); }
+  .switch { position: relative; width: 42px; height: 24px; flex: none; }
+  .switch input { opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .switch .track {
+    position: absolute; inset: 0; background: var(--border); border-radius: 999px; transition: background 0.15s;
+  }
+  .switch .knob {
+    position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.3); transition: transform 0.15s;
+  }
+  .switch input:checked + .track { background: var(--accent); }
+  .switch input:checked + .track + .knob { transform: translateX(18px); }
+  .result { text-align: center; padding: 6px 0 2px; }
+  .prob { font-size: 42px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .band {
+    display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; padding: 5px 12px;
+    border-radius: 999px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em;
+  }
+  .band .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .band.low { color: var(--good); background: var(--good-bg); }
+  .band.medium { color: var(--medium); background: var(--medium-bg); }
+  .band.high { color: var(--high); background: var(--high-bg); }
+  .band.critical { color: var(--critical); background: var(--critical-bg); }
+  .meta { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .status { font-size: 13.5px; color: var(--muted); text-align: center; min-height: 18px; }
+  .status.err { color: var(--critical); }
+  .note {
+    font-size: 12px; line-height: 1.5; color: var(--muted); border: 1px dashed var(--border);
+    border-radius: 12px; padding: 12px 13px;
+  }
+  .note b { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mark">🛡️</div>
+      <h1>ForeXAI device check-in</h1>
+      <div class="tag">Turn this phone into a second live monitored device</div>
+    </header>
+
+    <div class="card">
+      <div>
+        <label for="name">This device's name</label>
+        <input id="name" type="text" maxlength="40" autocomplete="off" autocapitalize="words" />
+      </div>
+      <div class="id-line" id="idLine"></div>
+    </div>
+
+    <button class="checkin" id="checkinBtn">Check in now</button>
+
+    <div class="toggle-row">
+      <span class="label">Keep sending every 15s while this page stays open</span>
+      <span class="switch">
+        <input type="checkbox" id="autoToggle" />
+        <span class="track"></span>
+        <span class="knob"></span>
+      </span>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="card result" id="resultCard" hidden>
+      <div class="prob" id="probVal">—</div>
+      <div class="band low" id="bandPill"><span class="dot"></span><span id="bandLabel">—</span></div>
+      <div class="meta" id="metaLine"></div>
+    </div>
+
+    <div class="note">
+      Each check-in posts a real presence heartbeat straight to your own ForeXAI
+      backend at <b><span id="origin"></span>/api/live/ingest</b> — the same
+      trained model that scores the desktop agent scores this phone too. Nothing
+      leaves your local network. Open the <b>Live</b> tab on the app to watch
+      both devices at once.
+    </div>
+  </div>
+
+<script>
+(function () {
+  'use strict';
+  var STORAGE_ID = 'forexai_device_id';
+  var STORAGE_NAME = 'forexai_device_name';
+  var STORAGE_COUNT = 'forexai_checkin_count';
+  // Keep these two in sync with backend/forexai/config.py's WORK_START_HOUR / WORK_END_HOUR.
+  var WORK_START_HOUR = 7;
+  var WORK_END_HOUR = 19;
+  var AUTO_INTERVAL_MS = 15000;
+
+  var els = {
+    name: document.getElementById('name'),
+    idLine: document.getElementById('idLine'),
+    btn: document.getElementById('checkinBtn'),
+    auto: document.getElementById('autoToggle'),
+    status: document.getElementById('status'),
+    resultCard: document.getElementById('resultCard'),
+    probVal: document.getElementById('probVal'),
+    bandPill: document.getElementById('bandPill'),
+    bandLabel: document.getElementById('bandLabel'),
+    metaLine: document.getElementById('metaLine'),
+    origin: document.getElementById('origin'),
+  };
+  els.origin.textContent = window.location.origin;
+
+  function randHex(bytes) {
+    var arr = new Uint8Array(bytes);
+    (window.crypto || window.msCrypto).getRandomValues(arr);
+    return Array.prototype.map.call(arr, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+  }
+
+  function deviceId() {
+    var id = localStorage.getItem(STORAGE_ID);
+    if (!id) { id = 'phone-' + randHex(4); localStorage.setItem(STORAGE_ID, id); }
+    return id;
+  }
+
+  function deviceName() { return localStorage.getItem(STORAGE_NAME) || 'My phone'; }
+  function setDeviceName(v) { localStorage.setItem(STORAGE_NAME, v || 'My phone'); }
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // Cumulative "check-ins today" -> logon_count-style counter, reset at local midnight.
+  function bumpCheckinCount() {
+    var rec = null;
+    try { rec = JSON.parse(localStorage.getItem(STORAGE_COUNT) || 'null'); } catch (e) { rec = null; }
+    var today = todayStr();
+    if (!rec || rec.day !== today) rec = { day: today, count: 0 };
+    rec.count += 1;
+    localStorage.setItem(STORAGE_COUNT, JSON.stringify(rec));
+    return rec.count;
+  }
+
+  // This phone only ever reports session-presence-shaped signals — the same
+  // 4 features the desktop agent's session tracker drives — everything else
+  // (USB, file, web, email) is left at 0 and is simply not collected here.
+  function featuresForCheckin() {
+    var count = bumpCheckinCount();
+    var now = new Date();
+    var hour = now.getHours();
+    var afterHours = hour < WORK_START_HOUR || hour >= WORK_END_HOUR;
+    var weekend = now.getDay() === 0 || now.getDay() === 6;
+    return {
+      logon_count: count,
+      after_hours_logon_count: afterHours ? count : 0,
+      weekend_logon_count: weekend ? count : 0,
+      distinct_pcs_used: 1,
+    };
+  }
+
+  var BAND_LABEL = { low: 'Low risk', medium: 'Medium risk', high: 'High risk', critical: 'Critical risk' };
+
+  function setStatus(msg, isErr) {
+    els.status.textContent = msg || '';
+    els.status.className = 'status' + (isErr ? ' err' : '');
+  }
+
+  function renderResult(data) {
+    els.resultCard.hidden = false;
+    els.probVal.textContent = Number(data.probability).toFixed(3);
+    var band = data.risk_band || 'low';
+    els.bandPill.className = 'band ' + band;
+    els.bandLabel.textContent = BAND_LABEL[band] || band;
+    var now = new Date();
+    els.metaLine.textContent = (data.would_flag ? 'Would escalate · ' : 'Within baseline · ')
+      + 'threshold ' + Number(data.threshold).toFixed(3) + ' · checked in ' + now.toLocaleTimeString();
+    setStatus('');
+  }
+
+  var inFlight = false;
+  function checkIn() {
+    if (inFlight) return;
+    inFlight = true;
+    els.btn.disabled = true;
+    setStatus('Checking in…');
+    fetch('/api/live/ingest', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        device_id: deviceId(),
+        device_name: deviceName(),
+        kind: 'phone',
+        features: featuresForCheckin(),
+      }),
+    })
+      .then(function (res) {
+        if (!res.ok) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            throw new Error(body.detail || res.statusText);
+          });
+        }
+        return res.json();
+      })
+      .then(renderResult)
+      .catch(function (e) {
+        setStatus('Could not reach the backend — ' + (e && e.message ? e.message : e)
+          + '. Make sure this phone is on the same Wi-Fi as the PC running ForeXAI.', true);
+      })
+      .finally(function () { inFlight = false; els.btn.disabled = false; });
+  }
+
+  var timer = null;
+  function setAuto(on) {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (on) timer = setInterval(checkIn, AUTO_INTERVAL_MS);
+  }
+
+  els.name.value = deviceName();
+  els.idLine.textContent = 'Device ID ' + deviceId();
+  els.name.addEventListener('change', function () { setDeviceName(els.name.value.trim()); });
+  els.btn.addEventListener('click', checkIn);
+  els.auto.addEventListener('change', function () { setAuto(els.auto.checked); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && els.auto.checked) checkIn();
+  });
+})();
+</script>
+</body>
+</html>

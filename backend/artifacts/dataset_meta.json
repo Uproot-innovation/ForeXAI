@@ -1,6 +1,6 @@
 {
   "source": "synthetic",
-  "n_user_days": 31546,
+  "n_user_days": 31571,
   "n_users": 260,
   "n_days": 160,
   "date_start": "2010-01-04",
@@ -22,24 +22,24 @@
     "external_email_count",
     "email_attachment_mb"
   ],
-  "n_malicious_user_days": 135,
+  "n_malicious_user_days": 158,
   "n_insiders": 22,
-  "malicious_rate": 0.0042794649083877515,
+  "malicious_rate": 0.005004592822527003,
   "scenarios": [
     "disgruntled",
     "exfil-removable",
     "ip-theft-email"
   ],
   "split_sizes": {
-    "train": 20504,
-    "val": 4732,
-    "test": 6310
+    "train": 20520,
+    "val": 4736,
+    "test": 6315
   },
   "raw_event_counts": {
-    "logon": 94756,
-    "device": 24016,
-    "http": 1465966,
-    "file": 165077,
-    "email": 96549
+    "logon": 95056,
+    "device": 21112,
+    "http": 1480931,
+    "file": 169625,
+    "email": 86387
   }
 }

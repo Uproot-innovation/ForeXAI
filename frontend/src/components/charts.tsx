@@ -150,6 +150,52 @@ export function StatusBar({ counts, onSelect }: {
 }
 
 /* -------------------------------------------------------------------------- */
+/* Live device score over time — intraday, unlike UserTrend's daily grain      */
+/* -------------------------------------------------------------------------- */
+function hhmm(iso: string): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+export function LiveTrend({ points, threshold, height = 170 }: {
+  points: { at: string; probability: number }[]
+  threshold: number
+  height?: number
+}) {
+  const Content = ({ active, payload }: TipProps) => {
+    if (!active || !payload?.length) return null
+    const d = payload[0].payload as { at: string; probability: number }
+    return <Tip title={hhmm(d.at)} rows={[
+      { color: 'var(--series-1)', label: 'Threat score', value: dec(d.probability, 3) },
+      { label: 'Status', value: d.probability >= threshold ? 'Would escalate' : 'Within baseline' },
+    ]} />
+  }
+  if (points.length < 2) return null
+  return (
+    <ResponsiveContainer width="100%" height={height}>
+      <AreaChart data={points} margin={{ top: 8, right: 8, bottom: 0, left: -22 }}>
+        <defs>
+          <linearGradient id="liveFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="var(--series-1)" stopOpacity={0.2} />
+            <stop offset="100%" stopColor="var(--series-1)" stopOpacity={0.01} />
+          </linearGradient>
+        </defs>
+        {GRID}
+        <XAxis dataKey="at" {...AXIS} tickFormatter={hhmm} minTickGap={44} />
+        <YAxis {...AXIS} domain={[0, 1]} width={34} tickFormatter={(v: number) => dec(v, 1)} />
+        <Tooltip content={<Content />} cursor={{ stroke: CHART.axis, strokeWidth: 1 }} />
+        <ReferenceLine y={threshold} stroke={CHART.axis} strokeWidth={1} strokeDasharray="3 3"
+          label={{ value: 'alert line', position: 'insideTopRight', fill: CHART.muted, fontSize: 10 }} />
+        <Area type="monotone" dataKey="probability" stroke="var(--series-1)" strokeWidth={2}
+          fill="url(#liveFill)" dot={false}
+          activeDot={{ r: 4, strokeWidth: 2, stroke: CHART.surface }} />
+      </AreaChart>
+    </ResponsiveContainer>
+  )
+}
+
+/* -------------------------------------------------------------------------- */
 /* Sparkline — inline trend for a roster row                                   */
 /* -------------------------------------------------------------------------- */
 export function Sparkline({ values, tone = 'var(--series-1)', width = 72, height = 22 }: {

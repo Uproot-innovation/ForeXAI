@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import Dashboard from './pages/Dashboard'
 import Detection from './pages/Detection'
+import Live from './pages/Live'
 import Report from './pages/Report'
 import UserRisk from './pages/UserRisk'
 
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="detection" element={<Detection />} />
         <Route path="user-risk" element={<UserRisk />} />
         <Route path="user-risk/:userId" element={<UserRisk />} />
+        <Route path="live" element={<Live />} />
         <Route path="report" element={<Report />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

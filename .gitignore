@@ -1,1 +1,8 @@
 node_modules/
+
+# Per-machine identity for the live desktop agent — not meaningful to commit.
+backend/live_agent/device_id.json
+
+# Optional Gmail app-password credential for the live agent's email sensor —
+# never commit this. Absent by default; the agent runs fine without it.
+backend/live_agent/email_config.json

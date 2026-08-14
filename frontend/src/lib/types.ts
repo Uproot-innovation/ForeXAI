@@ -229,3 +229,99 @@ export interface ForensicReport {
   admissibility_note: string
   cases: ForensicCase[]
 }
+
+/* -------------------------------------------------------------------------- */
+/* Feature contract — /api/features                                           */
+/* -------------------------------------------------------------------------- */
+export interface FeatureMeta {
+  name: string
+  index: number
+  label: string
+  category: string
+  forensic: string
+}
+
+export interface FeaturesResponse {
+  count: number
+  features: FeatureMeta[]
+  business_hours: { start: number; end: number }
+  sensitive_extensions: string[]
+  suspicious_domains: string[]
+}
+
+/* -------------------------------------------------------------------------- */
+/* Live device telemetry — real desktop/phone agents, not the offline dataset */
+/* -------------------------------------------------------------------------- */
+export type DeviceKind = 'desktop' | 'phone' | 'other'
+
+export interface LiveDevice {
+  device_id: string
+  device_name: string
+  kind: DeviceKind
+  first_seen: string
+  last_seen: string
+  day: string
+  features: Record<string, number>
+  probability: number
+  risk_band: RiskBand
+  online: boolean
+  threshold: number
+}
+
+export interface LiveDevicesResponse {
+  devices: LiveDevice[]
+}
+
+export interface LiveDeviceDetail extends LiveDevice {
+  history: { at: string; probability: number }[]
+}
+
+export interface LiveBaseline {
+  population_mean: Record<string, number>
+  threshold: number
+}
+
+export interface LiveDriver {
+  feature: string
+  label: string
+  category: string
+  forensic_meaning: string
+  observed_value: number | null
+  shap_value: number
+  lime_weight: number
+  shap_rank: number
+  lime_rank: number
+  direction: string
+  corroborated: boolean
+  combined_magnitude: number
+}
+
+export interface LiveExplainResponse {
+  device_id: string
+  device_name: string
+  risk_band: RiskBand
+  prediction: number
+  shap: { base_value: number; prediction: number; sum_check: number; values: Record<string, number> }
+  lime: {
+    intercept: number
+    local_r2: number
+    local_prediction: number
+    units: string
+    values: Record<string, number>
+    conditions: { condition: string; readable: string; weight: number }[]
+  }
+  agreement: {
+    score: number
+    verdict: string
+    interpretation: string
+    top_k: number
+    top_k_overlap: number
+    sign_agreement: number
+    rank_correlation: number
+    shared_features: string[]
+    shap_only: string[]
+    lime_only: string[]
+  }
+  drivers: LiveDriver[]
+  narrative: string
+}
