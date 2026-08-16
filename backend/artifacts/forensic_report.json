@@ -1,7 +1,7 @@
 {
-  "report_id": "FOREXAI-20260813-045225",
+  "report_id": "FOREXAI-20260816-150607",
   "title": "ForeXAI Forensic Investigation Report \u2014 Insider Threat Detection",
-  "generated_at": "2026-08-13T04:52:25.643021+00:00",
+  "generated_at": "2026-08-16T15:06:07.947374+00:00",
   "framework": {
     "name": "ForeXAI",
     "version": "1.0.0",
@@ -102,7 +102,7 @@
   "admissibility_note": "Every conclusion in this report is traceable to named behavioural features with signed, additive attributions from two independent explainability methods. Feature values are reproducible from the source logs, and each case carries a SHA-256 digest of its evidence table.",
   "cases": [
     {
-      "case_id": "FX-20260813-001",
+      "case_id": "FX-20260816-001",
       "instance_id": "UD-009613",
       "row_index": 9613,
       "subject_user": "ACM1248",
@@ -340,11 +340,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-002",
+      "case_id": "FX-20260816-002",
       "instance_id": "UD-008206",
       "row_index": 8206,
       "subject_user": "ACM1060",
@@ -581,11 +581,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-003",
+      "case_id": "FX-20260816-003",
       "instance_id": "UD-025505",
       "row_index": 25505,
       "subject_user": "ACM1232",
@@ -821,11 +821,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-004",
+      "case_id": "FX-20260816-004",
       "instance_id": "UD-013563",
       "row_index": 13563,
       "subject_user": "ACM1164",
@@ -1062,11 +1062,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-005",
+      "case_id": "FX-20260816-005",
       "instance_id": "UD-014518",
       "row_index": 14518,
       "subject_user": "ACM1001",
@@ -1303,11 +1303,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-006",
+      "case_id": "FX-20260816-006",
       "instance_id": "UD-030188",
       "row_index": 30188,
       "subject_user": "ACM1155",
@@ -1544,11 +1544,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-007",
+      "case_id": "FX-20260816-007",
       "instance_id": "UD-012523",
       "row_index": 12523,
       "subject_user": "ACM1164",
@@ -1784,11 +1784,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-008",
+      "case_id": "FX-20260816-008",
       "instance_id": "UD-016260",
       "row_index": 16260,
       "subject_user": "ACM1094",
@@ -2026,11 +2026,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-009",
+      "case_id": "FX-20260816-009",
       "instance_id": "UD-014278",
       "row_index": 14278,
       "subject_user": "ACM1021",
@@ -2267,11 +2267,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-010",
+      "case_id": "FX-20260816-010",
       "instance_id": "UD-028651",
       "row_index": 28651,
       "subject_user": "ACM1111",
@@ -2508,11 +2508,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-011",
+      "case_id": "FX-20260816-011",
       "instance_id": "UD-015661",
       "row_index": 15661,
       "subject_user": "ACM1015",
@@ -2749,11 +2749,11 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     },
     {
-      "case_id": "FX-20260813-012",
+      "case_id": "FX-20260816-012",
       "instance_id": "UD-025498",
       "row_index": 25498,
       "subject_user": "ACM1225",
@@ -2990,7 +2990,7 @@
           "Output Layer"
         ],
         "framework_version": "ForeXAI 1.0.0",
-        "generated_at": "2026-08-13T04:52:25.643021+00:00"
+        "generated_at": "2026-08-16T15:06:07.947374+00:00"
       }
     }
   ]

@@ -11,6 +11,31 @@ const KIND_LABEL: Record<DeviceKind, string> = { desktop: 'Desktop', phone: 'Pho
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
+// Redundant alongside their parent signal in this view (e.g. "After-hours
+// logons" vs "Logon events") — dropped to keep the baseline comparison to
+// one row per behaviour instead of a base count plus its off-hours slice.
+// Applies to every device, desktop included.
+const HIDDEN_FEATURES = new Set([
+  'after_hours_logon_count', 'weekend_logon_count', 'after_hours_device_count',
+  'external_email_count',
+])
+
+// Desktop-only concepts that never apply to a phone — no removable-drive
+// slot, and email is tracked once at the account level by the desktop
+// agent, not per device. Desktop devices are unaffected by this list.
+const PHONE_ONLY_HIDDEN = new Set([
+  'device_connect_count', 'file_to_removable_count', 'email_sent_count', 'email_attachment_mb',
+])
+
+// On a phone these two carry real signal, just not the desktop's meaning —
+// see agent_android.py's foreground-app tracking (no root, no browser
+// history access, so app-switching is the closest honest equivalent of
+// "activity volume" and "visited somewhere suspicious").
+const PHONE_RELABEL: Record<string, { label: string; category: string }> = {
+  http_request_count: { label: 'Apps opened', category: 'App activity' },
+  suspicious_site_visits: { label: 'Suspicious app opens', category: 'App activity' },
+}
+
 function DeviceCard({ device, active, onSelect }: {
   device: LiveDevice
   active: boolean
@@ -73,6 +98,19 @@ export default function Live() {
       .finally(() => setExplaining(false))
   }
 
+  const isPhone = detail?.kind === 'phone'
+
+  const visibleDrivers = useMemo(() => {
+    if (!explainData) return []
+    return explainData.drivers
+      .filter((d) => !(isPhone && PHONE_ONLY_HIDDEN.has(d.feature)))
+      .map((d) => {
+        const relabel = isPhone ? PHONE_RELABEL[d.feature] : undefined
+        return relabel ? { ...d, label: relabel.label } : d
+      })
+      .slice(0, 8)
+  }, [explainData, isPhone])
+
   const forget = () => {
     if (!selected) return
     const id = selected
@@ -85,9 +123,20 @@ export default function Live() {
     if (!detail || !featuresMeta) return []
     const pop = baseline?.population_mean ?? {}
     return featuresMeta.features
-      .map((f) => ({ ...f, observed: detail.features[f.name] ?? 0, base: pop[f.name] ?? 0 }))
+      .filter((f) => !HIDDEN_FEATURES.has(f.name))
+      .filter((f) => !(isPhone && PHONE_ONLY_HIDDEN.has(f.name)))
+      .map((f) => {
+        const relabel = isPhone ? PHONE_RELABEL[f.name] : undefined
+        return {
+          ...f,
+          label: relabel?.label ?? f.label,
+          category: relabel?.category ?? f.category,
+          observed: detail.features[f.name] ?? 0,
+          base: pop[f.name] ?? 0,
+        }
+      })
       .sort((a, b) => b.observed - a.observed)
-  }, [detail, featuresMeta, baseline])
+  }, [detail, featuresMeta, baseline, isPhone])
 
   if (devicesData === null && devicesError) {
     return <ErrorState message={devicesError.message} onRetry={refreshDevices} />
@@ -148,7 +197,7 @@ export default function Live() {
                 </Card>
 
                 <Card title="This device vs. trained baseline"
-                  subtitle="All 14 signals the model was trained on">
+                  subtitle={`${rows.length} signal${rows.length === 1 ? '' : 's'} that apply to this device`}>
                   <div className="signal-list">
                     {rows.map((r) => (
                       <div className="signal" key={r.name}>
@@ -175,6 +224,9 @@ export default function Live() {
                     A device only reports what its own sensors observe — a zero here can mean
                     "none observed today" or "not collected by this device."
                     {!baseline && ' Baseline comparison needs the pipeline to have run at least once.'}
+                    {isPhone && ' "Apps opened" and "Suspicious app opens" reuse the same model slots ' +
+                      'as web activity — the closest honest equivalent available without root — so the ' +
+                      'trained-baseline number is a rough scale reference, not a literal comparison.'}
                   </p>
                 </Card>
               </div>
@@ -206,7 +258,7 @@ export default function Live() {
                           </tr>
                         </thead>
                         <tbody>
-                          {explainData.drivers.slice(0, 8).map((dr) => (
+                          {visibleDrivers.map((dr) => (
                             <tr key={dr.feature}>
                               <td className="bold">{dr.label}</td>
                               <td className="num">{dr.observed_value === null ? '—' : amount(dr.observed_value)}</td>

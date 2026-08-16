@@ -88,15 +88,40 @@ show it.
       there's no real corporate domain to compare against on a personal inbox, so this is the
       closest honest equivalent. Gmail may send a "new sign-in" security alert the first time;
       that's expected, just confirm it was you.
-3. **Phone** — find this PC's LAN IP (`ipconfig`, the IPv4 address on your active adapter),
-   then on a phone connected to the **same Wi-Fi**, open:
+3. **Phone (check-in page, no cable)** — find this PC's LAN IP (`ipconfig`, the IPv4 address on
+   your active adapter), then on a phone connected to the **same Wi-Fi**, open:
    ```
    http://<this-PC-LAN-IP>:8000/live/checkin
    ```
-   and tap **Check in**. This is a second live device, reporting a real presence heartbeat —
-   the point isn't the phone's telemetry, it's proving more than one device can connect.
-4. Open the **Live** tab in the app (`http://localhost:5173/live`) and watch both devices
-   score in real time, including on-demand SHAP/LIME explanations for either one.
+   and tap **Check in**. This is a live device reporting a real presence heartbeat — the point
+   isn't deep telemetry, it's proving more than one device can connect.
+4. **Android phone (real telemetry, via ADB)** — for actual session and file-activity signals
+   from the phone itself, not just a heartbeat:
+   1. On the phone: Settings → About phone → tap **Build number** 7 times to unlock Developer
+      options → Settings → Developer options → turn on **USB debugging**.
+   2. Plug the phone into this PC with a USB cable. A prompt appears on the phone asking to
+      allow USB debugging from this computer — tap **Allow** (tick "always allow" so you don't
+      need to repeat this every time).
+   3. In a new terminal:
+      ```bash
+      cd backend
+      .venv\Scripts\python live_agent\agent_android.py   # Windows
+      ```
+      It needs `adb` (Android SDK Platform Tools) — it looks on `PATH`, then at the default
+      Android Studio install location, and tells you exactly what to install if it can't find
+      it anywhere.
+   4. It reports session activity (screen on/off), file activity in Download, DCIM/Camera and
+      Documents, and **app activity** — every foreground-app switch, flagged if the app is on
+      a small "worth a look" list (job-hunting, cloud storage/file-transfer apps). That's the
+      closest honest equivalent of browsing history a non-rooted phone can give over ADB —
+      literal Chrome history is in app-private storage ADB can't reach without root, so that
+      signal is repurposed to app-switching instead of left empty. Email is **not** collected
+      here: it's the same account the desktop agent already tracks, so tracking it twice would
+      just double-count it, not add signal. The startup banner spells all of this out every
+      time you run it, and the **Live** tab only shows the signals that actually apply to a
+      phone — no empty USB/email rows next to real numbers.
+5. Open the **Live** tab in the app (`http://localhost:5173/live`) and watch every connected
+   device score in real time, including on-demand SHAP/LIME explanations for any of them.
 
 Windows may prompt to allow Python through the firewall the first time a phone connects —
 allow it on **Private networks**. This deliberately exposes the dev API on your local network
@@ -112,10 +137,27 @@ headers and message sizes (not body content). Everything stays on your PC and go
 your own backend; nothing is uploaded anywhere else. Stopping the agent (Ctrl+C) stops all of
 it immediately.
 
+### Why a real device usually scores low — and where to see the model's full range
+
+Ordinary activity is *supposed* to score low. On the actual training data, benign user-days
+average a 10% probability and labeled-malicious ones average 87% — the gap is the whole point
+of the model, and it only opens up when **several signals move together** (after-hours + USB +
+sensitive files + external mail, not just one of them). A live device doing one ordinary thing
+at a time will correctly look unremarkable to it.
+
+To see the model's full range on demand instead of waiting for a connected device to happen to
+do something dramatic, use the **Simulate** tab — a what-if sandbox over the same 14-signal
+contract, with presets built from real labeled cases in the training data (a 96%-scored "mild
+insider" day and a 100%-scored "severe" one). It's clearly a hypothetical scenario, not live
+telemetry, which is exactly why it's the right tool for exploring high scores: it shows what
+the detector is capable of without ever having to loosen what it flags for real.
+
 ## Project layout
 
 ```
-frontend/     React 19 + TypeScript console (Dashboard, Live, Detection, User Risk, Report)
+frontend/     React 19 + TypeScript console (Dashboard, Live, Simulate, Detection, User Risk, Report)
 backend/      FastAPI + PyTorch pipeline (data → model → SHAP/LIME → forensic report)
-live_agent/   Standalone desktop agent for the Live tab (backend/live_agent/agent.py)
+live_agent/   Standalone agents for the Live tab:
+                agent.py          — this PC (session, USB, files, browser, optional email)
+                agent_android.py  — an Android phone over ADB (session, files)
 ```

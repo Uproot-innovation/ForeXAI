@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type {
   AlertFeed, FeaturesResponse, ForensicReport, Health, History, LiveBaseline, LiveDeviceDetail,
-  LiveDevicesResponse, LiveExplainResponse, RosterPage, Status, Summary, UserRisk,
+  LiveDevicesResponse, LiveExplainResponse, RosterPage, ScoreResponse, Status, Summary, UserRisk,
 } from './types'
 
 /** Thrown for any non-2xx response; `status` lets callers detect "not run yet". */
@@ -78,6 +78,10 @@ export const api = {
   liveForget: (id: string) => request<{ device_id: string; forgotten: boolean }>(
     `/api/live/devices/${encodeURIComponent(id)}`, { method: 'DELETE' }),
   liveBaseline: () => request<LiveBaseline>('/api/live/baseline'),
+
+  /* What-if sandbox — score a hypothetical feature vector, not a real device. */
+  score: (features: Record<string, number>) =>
+    post<ScoreResponse>('/api/score', { features, explain: true }),
 }
 
 /* -------------------------------------------------------------------------- */

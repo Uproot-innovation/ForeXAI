@@ -325,3 +325,19 @@ export interface LiveExplainResponse {
   drivers: LiveDriver[]
   narrative: string
 }
+
+/* -------------------------------------------------------------------------- */
+/* What-if sandbox — /api/score, a hypothetical feature vector, not a device  */
+/* -------------------------------------------------------------------------- */
+export interface ScoreResponse {
+  probability: number
+  risk_band: RiskBand
+  threshold: number
+  would_escalate: boolean
+  features: Record<string, number>
+  shap?: LiveExplainResponse['shap']
+  lime?: LiveExplainResponse['lime']
+  agreement?: LiveExplainResponse['agreement']
+  drivers?: LiveDriver[]
+  narrative?: string
+}
