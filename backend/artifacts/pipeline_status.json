@@ -1,9 +1,9 @@
 {
   "state": "complete",
-  "started_at": "2026-08-18T14:13:47.436256+00:00",
-  "finished_at": "2026-08-18T14:19:05.564242+00:00",
+  "started_at": "2026-08-18T15:48:48.488673+00:00",
+  "finished_at": "2026-08-18T15:51:05.289462+00:00",
   "current_stage": null,
-  "elapsed_s": 318.13,
+  "elapsed_s": 136.8,
   "error": null,
   "stages": [
     {
@@ -13,79 +13,79 @@
       "status": "complete",
       "logs": [
         {
-          "t": 0.02,
+          "t": 0.0,
           "message": "Loading raw event logs"
         },
         {
-          "t": 0.03,
+          "t": 0.0,
           "message": "No CERT logs found \u2014 falling back to the synthetic CERT-like generator"
         },
         {
-          "t": 0.05,
+          "t": 0.02,
           "message": "Generating 260 users \u00d7 160 days (22 insiders across 3 CERT scenarios)"
         },
         {
-          "t": 39.6,
+          "t": 17.7,
           "message": "  \u2026 52/260 users simulated (384,616 events so far)"
         },
         {
-          "t": 87.97,
+          "t": 34.24,
           "message": "  \u2026 104/260 users simulated (763,548 events so far)"
         },
         {
-          "t": 130.27,
+          "t": 49.48,
           "message": "  \u2026 156/260 users simulated (1,092,831 events so far)"
         },
         {
-          "t": 173.89,
+          "t": 64.75,
           "message": "  \u2026 208/260 users simulated (1,435,728 events so far)"
         },
         {
-          "t": 228.81,
+          "t": 87.23,
           "message": "Reading ground-truth insider answers"
         },
         {
-          "t": 228.83,
+          "t": 87.24,
           "message": "Aggregating events into user-day behavioural vectors"
         },
         {
-          "t": 228.83,
+          "t": 87.24,
           "message": "  \u2026 aggregating logon (95,056 events)"
         },
         {
-          "t": 229.69,
+          "t": 87.57,
           "message": "  \u2026 aggregating device (21,112 events)"
         },
         {
-          "t": 229.93,
+          "t": 87.75,
           "message": "  \u2026 aggregating file (169,625 events)"
         },
         {
-          "t": 231.33,
+          "t": 88.33,
           "message": "  \u2026 aggregating http (1,480,931 events)"
         },
         {
-          "t": 244.19,
+          "t": 94.51,
           "message": "  \u2026 aggregating email (86,387 events)"
         },
         {
-          "t": 245.55,
+          "t": 95.26,
           "message": "Joining insider labels"
         },
         {
-          "t": 245.74,
+          "t": 95.35,
           "message": "Creating stratified train / validation / test splits"
         },
         {
-          "t": 245.81,
+          "t": 95.37,
           "message": "Fitting StandardScaler on the training split only"
         },
         {
-          "t": 246.51,
+          "t": 95.72,
           "message": "Data layer complete \u2014 31,571 user-days, 158 malicious (0.50%)"
         }
       ],
-      "elapsed_s": 247.04
+      "elapsed_s": 96.08
     },
     {
       "key": "model",
@@ -94,51 +94,51 @@
       "status": "complete",
       "logs": [
         {
-          "t": 247.4,
+          "t": 96.16,
           "message": "Class imbalance 20418:102 \u2014 pos_weight=200.2"
         },
         {
-          "t": 252.3,
+          "t": 99.94,
           "message": "Training DNN [14, 128, 64, 32, 1] on cpu"
         },
         {
-          "t": 254.1,
+          "t": 101.32,
           "message": "epoch   1/120  loss=1.1685  val_auc=0.9483  val_ap=0.2031"
         },
         {
-          "t": 268.05,
+          "t": 109.8,
           "message": "epoch  10/120  loss=0.5076  val_auc=0.9459  val_ap=0.4757"
         },
         {
-          "t": 283.7,
+          "t": 118.63,
           "message": "epoch  20/120  loss=0.4192  val_auc=0.9566  val_ap=0.4989"
         },
         {
-          "t": 299.42,
+          "t": 126.76,
           "message": "epoch  30/120  loss=0.4326  val_auc=0.9531  val_ap=0.4998"
         },
         {
-          "t": 299.42,
+          "t": 126.77,
           "message": "Early stopping at epoch 30 \u2014 best val AUC 0.9667 (epoch 15)"
         },
         {
-          "t": 299.43,
+          "t": 126.77,
           "message": "Training complete \u2014 best validation ROC-AUC 0.9667"
         },
         {
-          "t": 299.43,
+          "t": 126.77,
           "message": "Scoring every split"
         },
         {
-          "t": 299.56,
+          "t": 126.88,
           "message": "Operating threshold 0.932 (max F2 on validation split) \u2192 val precision 0.395, recall 0.625"
         },
         {
-          "t": 299.59,
+          "t": 126.9,
           "message": "Saved model \u2192 model.pt and scaler \u2192 scaler.joblib"
         }
       ],
-      "elapsed_s": 52.53
+      "elapsed_s": 30.81
     },
     {
       "key": "xai",
@@ -147,71 +147,71 @@
       "status": "complete",
       "logs": [
         {
-          "t": 299.6,
+          "t": 126.9,
           "message": "Fitting SHAP KernelExplainer and LIME explainer"
         },
         {
-          "t": 305.79,
+          "t": 130.87,
           "message": "Explaining the 12 most suspicious flagged instances"
         },
         {
-          "t": 305.92,
+          "t": 131.02,
           "message": "  explained UD-009613 \u2014 ACM1248 2010-02-21 (p=1.000, agreement 0.52)"
         },
         {
-          "t": 306.18,
+          "t": 131.08,
           "message": "  explained UD-008206 \u2014 ACM1060 2010-02-14 (p=1.000, agreement 0.58)"
         },
         {
-          "t": 306.3,
+          "t": 131.15,
           "message": "  explained UD-025505 \u2014 ACM1232 2010-05-12 (p=1.000, agreement 0.72)"
         },
         {
-          "t": 306.42,
+          "t": 131.22,
           "message": "  explained UD-013563 \u2014 ACM1164 2010-03-12 (p=1.000, agreement 0.51)"
         },
         {
-          "t": 306.54,
+          "t": 131.32,
           "message": "  explained UD-014518 \u2014 ACM1001 2010-03-18 (p=1.000, agreement 0.47)"
         },
         {
-          "t": 306.66,
+          "t": 131.39,
           "message": "  explained UD-030188 \u2014 ACM1155 2010-06-05 (p=1.000, agreement 0.65)"
         },
         {
-          "t": 306.78,
+          "t": 131.46,
           "message": "  explained UD-012523 \u2014 ACM1164 2010-03-08 (p=1.000, agreement 0.67)"
         },
         {
-          "t": 306.89,
+          "t": 131.56,
           "message": "  explained UD-016260 \u2014 ACM1094 2010-03-26 (p=0.999, agreement 0.42)"
         },
         {
-          "t": 307.02,
+          "t": 131.63,
           "message": "  explained UD-014278 \u2014 ACM1021 2010-03-17 (p=0.997, agreement 0.61)"
         },
         {
-          "t": 307.15,
+          "t": 131.69,
           "message": "  explained UD-028651 \u2014 ACM1111 2010-05-28 (p=0.993, agreement 0.50)"
         },
         {
-          "t": 307.26,
+          "t": 131.77,
           "message": "  explained UD-015661 \u2014 ACM1015 2010-03-24 (p=0.993, agreement 0.56)"
         },
         {
-          "t": 307.38,
+          "t": 131.86,
           "message": "  explained UD-025498 \u2014 ACM1225 2010-05-12 (p=0.992, agreement 0.55)"
         },
         {
-          "t": 307.39,
+          "t": 131.86,
           "message": "Computing global SHAP feature ranking"
         },
         {
-          "t": 315.27,
+          "t": 135.12,
           "message": "Explainability complete \u2014 mean SHAP/LIME agreement 0.563"
         }
       ],
-      "elapsed_s": 15.68
+      "elapsed_s": 8.22
     },
     {
       "key": "output",
@@ -220,39 +220,39 @@
       "status": "complete",
       "logs": [
         {
-          "t": 315.28,
+          "t": 135.12,
           "message": "Computing performance metrics"
         },
         {
-          "t": 315.48,
+          "t": 135.24,
           "message": "ROC-AUC 0.9779 \u00b7 PR-AUC 0.5699 \u00b7 precision 0.328 \u00b7 recall 0.625"
         },
         {
-          "t": 315.49,
+          "t": 135.24,
           "message": "Building detection queue, timeline and user roll-up"
         },
         {
-          "t": 316.43,
+          "t": 135.66,
           "message": "294 of 31,571 user-days flagged"
         },
         {
-          "t": 316.43,
+          "t": 135.66,
           "message": "Writing dual SHAP/LIME explanations"
         },
         {
-          "t": 316.44,
+          "t": 135.67,
           "message": "Rendering SHAP summary, ROC, PR and training-history plots"
         },
         {
-          "t": 318.12,
+          "t": 136.79,
           "message": "Assembling forensic_report.json"
         },
         {
-          "t": 318.13,
-          "message": "Report FOREXAI-20260818-141905 \u2014 12 cases, mean agreement 0.563"
+          "t": 136.8,
+          "message": "Report FOREXAI-20260818-155105 \u2014 12 cases, mean agreement 0.563"
         }
       ],
-      "elapsed_s": 2.85
+      "elapsed_s": 1.68
     }
   ]
 }
