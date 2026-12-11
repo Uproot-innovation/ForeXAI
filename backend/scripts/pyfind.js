@@ -10,8 +10,14 @@ const CANDIDATES = process.platform === 'win32'
   : [['python3', []], ['python', []]]
 
 function works(cmd, args) {
-  const res = spawnSync(cmd, [...args, '--version'], { stdio: 'ignore' })
-  return !res.error && res.status === 0
+  const version = spawnSync(
+    cmd,
+    [...args, '-c', 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'],
+    { encoding: 'utf8' },
+  )
+  if (version.error || version.status !== 0) return false
+  const [major, minor] = version.stdout.trim().split('.').map(Number)
+  return major === 3 && minor >= 10
 }
 
 function findPython() {

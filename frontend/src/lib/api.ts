@@ -144,21 +144,36 @@ export function usePolling<T>(fn: () => Promise<T>, intervalMs: number) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState<ApiError | null>(null)
   const fnRef = useRef(fn)
+  const inFlight = useRef(false)
+  const alive = useRef(true)
   fnRef.current = fn
 
   const tick = useCallback(async () => {
+    if (inFlight.current) return
+    inFlight.current = true
     try {
-      setData(await fnRef.current())
-      setError(null)
+      const next = await fnRef.current()
+      if (alive.current) {
+        setData(next)
+        setError(null)
+      }
     } catch (e) {
-      setError(e instanceof ApiError ? e : new ApiError(0, String(e)))
+      if (alive.current) {
+        setError(e instanceof ApiError ? e : new ApiError(0, String(e)))
+      }
+    } finally {
+      inFlight.current = false
     }
   }, [])
 
   useEffect(() => {
+    alive.current = true
     void tick()
     const id = setInterval(() => { void tick() }, intervalMs)
-    return () => clearInterval(id)
+    return () => {
+      alive.current = false
+      clearInterval(id)
+    }
   }, [intervalMs, tick])
 
   return { data, error, refresh: tick }

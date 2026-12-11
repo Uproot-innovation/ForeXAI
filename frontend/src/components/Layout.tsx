@@ -138,7 +138,7 @@ export default function Layout() {
           <nav className="nav">
             {NAV.map((item) => (
               <NavLink key={item.to} to={item.to} end={'end' in item ? item.end : false}
-                className={({ isActive }) => `nav-item${isActive ? ' active' : ''}`}>
+                className={({ isActive }: { isActive: boolean }) => `nav-item${isActive ? ' active' : ''}`}>
                 <item.icon size={17} strokeWidth={2} aria-hidden />
                 <span className="nav-text">
                   <span className="nav-label">{item.label}</span>

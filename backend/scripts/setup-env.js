@@ -22,7 +22,19 @@ function run(cmd, args) {
 }
 
 function ensureVenv() {
-  if (fs.existsSync(VENV_PYTHON)) return
+  if (fs.existsSync(VENV_PYTHON)) {
+    const check = spawnSync(
+      VENV_PYTHON,
+      ['-c', 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")'],
+      { encoding: 'utf8' },
+    )
+    if (!check.error && check.status === 0) {
+      const [major, minor] = check.stdout.trim().split('.').map(Number)
+      if (major === 3 && minor >= 10) return
+      console.log('[forexai] Existing virtual environment uses an unsupported Python version; recreating it.')
+    }
+    fs.rmSync(VENV_DIR, { recursive: true, force: true })
+  }
   console.log('[forexai] Creating a Python virtual environment in backend/.venv ...')
   const { cmd, args } = findPython()
   run(cmd, [...args, '-m', 'venv', '.venv'])

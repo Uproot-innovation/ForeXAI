@@ -43,6 +43,7 @@ export default function Simulate() {
   const [result, setResult] = useState<ScoreResponse | null>(null)
   const [scoring, setScoring] = useState(false)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const scoreSequence = useRef(0)
 
   // Seed to all-zero once the feature contract has loaded.
   useEffect(() => {
@@ -55,8 +56,18 @@ export default function Simulate() {
     if (!featuresMeta || Object.keys(values).length === 0) return
     if (debounceRef.current) clearTimeout(debounceRef.current)
     debounceRef.current = setTimeout(() => {
+      const sequence = ++scoreSequence.current
       setScoring(true)
-      api.score(values).then(setResult).finally(() => setScoring(false))
+      api.score(values)
+        .then((next) => {
+          if (sequence === scoreSequence.current) setResult(next)
+        })
+        .catch(() => {
+          // Keep the previous successful result visible while a later edit is pending.
+        })
+        .finally(() => {
+          if (sequence === scoreSequence.current) setScoring(false)
+        })
     }, 350)
     return () => { if (debounceRef.current) clearTimeout(debounceRef.current) }
   }, [values, featuresMeta])
